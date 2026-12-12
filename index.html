@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror RP</title>
+<meta name="claude:search" content="Стартовый экран выбора языка (украинский или русский) и новогодний сайт правил игрового RP-сервера Mirror RP: 19 разделов в виде ёлочных шаров на гирлянде, пункты с цветными плашками наказаний, счётчик дней до Нового года и наряженная ёлка внизу страницы. Тёмно-зелёная ночь с золотом и падающим снегом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+/* Идея: новогодняя ночь в еловом лесу. Зелёное стекло, золото, ягодный красный. Разделы висят шарами на одной нити, внизу наряженная ёлка. */
+:root{
+  --night:#04100c; --pine:#0f3a2d; --gold:#f2c56b; --gold2:#c9923a; --cream:#fff3dc;
+  --frost:#bfe8e0; --mute:#9fc4b8; --berry:#e0485f; --line:rgba(242,197,107,.34);
+  --serif:'Playfair Display',Georgia,serif; --sans:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--night)}
+body{margin:0;min-height:100%;font:400 17px/1.55 var(--sans);color:var(--cream);
+  background:
+   radial-gradient(260px 260px at 10% 6%,rgba(242,197,107,.16),transparent 70%),
+   radial-gradient(230px 230px at 94% 16%,rgba(224,72,95,.14),transparent 70%),
+   radial-gradient(320px 320px at 82% 52%,rgba(95,200,170,.10),transparent 70%),
+   radial-gradient(260px 260px at 4% 80%,rgba(224,72,95,.10),transparent 70%),
+   linear-gradient(180deg,#0b2a21 0,#08201a 40%,#04100c 100%) fixed}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.swag{height:64px;overflow:hidden;pointer-events:none}
+.swag svg{display:block;width:100%;height:64px}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.5}50%{opacity:1}}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:4px 0 0}
+.langbtn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border-radius:26px;border:1.5px solid var(--line);background:rgba(15,58,45,.7);cursor:pointer;font-weight:500;font-size:15px}
+.langbtn:hover{border-color:var(--gold)}
+.langbtn svg{width:28px;height:19px;border-radius:3px;flex:none}
+.snowbtn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:rgba(15,58,45,.7);cursor:pointer;display:grid;place-items:center}
+.snowbtn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 14px rgba(242,197,107,.35)}
+.snowbtn svg{width:26px;height:26px;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;fill:none}
+</style>
+<div class="swag" aria-hidden="true"><svg id="swag" preserveAspectRatio="xMinYMin meet"></svg></div>
+<style>
+[hidden]{display:none!important}
+.lang{position:relative;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:grid;place-items:center;padding:16px 16px 40px;overflow:hidden}
+.scene{position:absolute;inset:0;pointer-events:none}
+.scene::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-34%;height:62%;border-radius:50%;background:radial-gradient(ellipse at 50% 0,rgba(214,238,236,.22),rgba(30,80,66,0) 70%)}
+.dec{position:absolute;bottom:3%;width:min(34vw,150px);height:auto;opacity:.55}
+.dec.l{left:-9vw}
+.dec.r{right:-9vw;transform:scaleX(-1)}
+.gl{position:relative;z-index:2;overflow:hidden;width:min(92vw,400px);padding:80px 22px 30px;text-align:center;
+  border-radius:min(46vw,200px) min(46vw,200px) 32px 32px;
+  border:2px solid rgba(242,197,107,.65);
+  background:radial-gradient(260px 200px at 50% 0,rgba(63,160,124,.35),transparent 70%),linear-gradient(180deg,#0b3a30 0%,#0c4538 45%,#082219 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(242,197,107,.12),inset 0 0 0 8px rgba(6,26,20,.78),inset 0 0 0 9px rgba(242,197,107,.3)}
+.gl::before{content:"";position:absolute;left:50%;top:0;width:2px;height:2px;border-radius:50%;background:#fff3c8;pointer-events:none;
+  box-shadow:-120px 46px 0 0 rgba(255,243,200,.85),-84px 24px 0 0 rgba(255,243,200,.6),-150px 92px 0 0 rgba(255,243,200,.55),-60px 66px 0 0 rgba(255,243,200,.45),
+  96px 34px 0 0 rgba(255,243,200,.8),132px 74px 0 0 rgba(255,243,200,.6),62px 18px 0 0 rgba(255,243,200,.5),150px 120px 0 0 rgba(255,243,200,.45),-142px 150px 0 0 rgba(255,243,200,.4),
+  -30px 20px 0 0 rgba(255,243,200,.35),38px 52px 0 0 rgba(255,243,200,.4)}
+.gl::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-50px;height:130px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,rgba(214,238,236,.30),rgba(214,238,236,0) 70%)}
+.gl>*{position:relative;z-index:1}
+.gl>.topstar{position:absolute;top:26px;left:50%;width:30px;height:30px;margin-left:-15px;filter:drop-shadow(0 0 8px rgba(255,215,122,.9));animation:lpulse 3s ease-in-out infinite alternate}
+@keyframes lpulse{from{transform:scale(.9)}to{transform:scale(1.1)}}
+.brand{position:relative;margin:0 auto 10px}
+.logo{display:block;width:min(100%,330px);height:auto;margin:0 auto;overflow:visible}
+.glint{animation:glint 5.5s linear infinite 1.2s}
+@keyframes glint{0%{transform:translateX(-90px) skewX(-20deg)}55%,100%{transform:translateX(420px) skewX(-20deg)}}
+.spk{animation:spk 2.8s ease-in-out infinite}
+@keyframes spk{0%,100%{opacity:.25}50%{opacity:1}}
+.gl h2{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(30px,9vw,38px);line-height:1.15}
+.gl .sub{margin:6px 0 8px;color:var(--mute);font-size:19px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lc{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:38px 4px 8px;background:none;border:0;cursor:pointer;
+  font-family:var(--sans);font-weight:700;font-size:19px;color:var(--cream);transform-origin:50% 0;animation:swing 5s ease-in-out infinite}
+.lc:nth-child(2){animation-delay:-2.4s}
+@keyframes swing{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.lc::before{content:"";position:absolute;top:0;left:50%;width:2px;height:40px;margin-left:-1px;background:linear-gradient(var(--gold2),var(--gold))}
+.bw{position:relative;width:106px;height:106px;border-radius:50%;box-shadow:0 12px 24px rgba(0,0,0,.5),0 0 0 3px #c9923a,0 0 0 5px rgba(255,236,170,.55);transition:transform .2s,box-shadow .2s}
+.bw::before{content:"";position:absolute;top:-14px;left:50%;width:28px;height:15px;margin-left:-14px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#c9923a,#ffe3a0,#c9923a);z-index:2}
+.bw svg{display:block;width:100%;height:100%;border-radius:50%}
+.bw::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.65),rgba(255,255,255,0) 42%),radial-gradient(circle at 72% 82%,rgba(0,0,0,.4),rgba(0,0,0,0) 58%)}
+.lc:hover .bw{transform:translateY(-3px);box-shadow:0 16px 28px rgba(0,0,0,.55),0 0 22px rgba(242,197,107,.45),0 0 0 3px #f2c56b,0 0 0 5px rgba(255,236,170,.7)}
+.lc:active .bw{transform:scale(.96)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="decor" viewBox="0 0 110 300">
+    <polygon points="55,0 58,6 65,6.5 60,11 61.5,18 55,14.5 48.5,18 50,11 45,6.5 52,6" fill="#f2c56b"/>
+    <polygon points="55,12 38,50 72,50" fill="#9fd1c1"/>
+    <polygon points="55,32 30,82 80,82" fill="#8cc4b3"/>
+    <polygon points="55,60 20,118 90,118" fill="#79b5a4"/>
+    <rect x="50" y="118" width="10" height="14" fill="#7a5a3c"/>
+    <circle cx="55" cy="262" r="34" fill="#e6f1f4"/><circle cx="55" cy="212" r="25" fill="#e6f1f4"/><circle cx="55" cy="172" r="18" fill="#e6f1f4"/>
+    <rect x="42" y="151" width="26" height="12" fill="#27363a"/><rect x="38" y="161" width="34" height="4" rx="2" fill="#27363a"/>
+    <path d="M52 176 L68 180 L52 183Z" fill="#f09a52"/>
+    <circle cx="49" cy="168" r="2" fill="#27363a"/><circle cx="62" cy="168" r="2" fill="#27363a"/>
+    <rect x="34" y="186" width="42" height="9" rx="4.5" fill="#c4203f"/><rect x="62" y="190" width="9" height="22" rx="3" fill="#c4203f"/>
+    <circle cx="55" cy="208" r="2.5" fill="#27363a"/><circle cx="55" cy="220" r="2.5" fill="#27363a"/><circle cx="55" cy="256" r="2.5" fill="#27363a"/>
+  </symbol>
+</svg>
+<section class="lang" id="langView" aria-labelledby="langH">
+  <div class="scene" aria-hidden="true">
+    <svg class="dec l" viewBox="0 0 110 300"><use href="#decor"/></svg>
+    <svg class="dec r" viewBox="0 0 110 300"><use href="#decor"/></svg>
+  </div>
+  <div class="gl">
+    <svg class="topstar" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 19.5,11.2 29.3,11.7 21.7,17.9 24.2,27.3 16,22 7.8,27.3 10.3,17.9 2.7,11.7 12.5,11.2" fill="#ffd77a" stroke="#f2c56b" stroke-width="1" stroke-linejoin="round"/></svg>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 320 140" role="img" aria-label="Mirror RP">
+        <defs>
+          <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset=".45" stop-color="#f6d48a"/><stop offset="1" stop-color="#c9923a"/></linearGradient>
+          <linearGradient id="lgGlint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lgFade" gradientUnits="userSpaceOnUse" x1="0" y1="82" x2="0" y2="124"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="lgMask" maskUnits="userSpaceOnUse" x="0" y="80" width="320" height="60"><rect x="0" y="80" width="320" height="60" fill="url(#lgFade)"/></mask>
+          <text id="lgWord" x="146" y="72" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="66" font-weight="800" font-style="italic">Mirror</text>
+          <clipPath id="lgClip"><use href="#lgWord"/></clipPath>
+          <path id="lgSpark" d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z"/>
+        </defs>
+        <use href="#lgWord" fill="#000" opacity=".35" transform="translate(0 3)"/>
+        <g mask="url(#lgMask)"><use href="#lgWord" fill="url(#lgGold)" transform="translate(0 152) scale(1 -1)"/></g>
+        <use href="#lgWord" fill="url(#lgGold)"/>
+        <g clip-path="url(#lgClip)"><rect class="glint" x="0" y="10" width="46" height="80" fill="url(#lgGlint)"/></g>
+        <g transform="translate(240 17) rotate(-7)">
+          <rect x="-27" y="-14" width="54" height="28" rx="9" fill="url(#lgGold)" stroke="#fff3c8" stroke-width="1.2"/>
+          <text x="0" y="7" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-weight="800" font-size="19" fill="#0b2a21">RP</text>
+        </g>
+        <use href="#lgSpark" class="spk" fill="#fff3c8" transform="translate(22 30) scale(1.1)"/>
+        <use href="#lgSpark" class="spk" fill="#ffd77a" style="animation-delay:.9s" transform="translate(292 58) scale(.8)"/>
+        <use href="#lgSpark" class="spk" fill="#fff3c8" style="animation-delay:1.7s" transform="translate(120 12) scale(.7)"/>
+        <use href="#lgSpark" class="spk" fill="#ffd77a" style="animation-delay:.4s" transform="translate(40 104) scale(.65)"/>
+      </svg>
+    </div>
+    <h2 id="langH">Оберіть мову</h2>
+    <p class="sub">Выберите язык</p>
+    <div class="choices">
+      <button class="lc" type="button" data-l="ua">
+        <span class="bw"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="10" fill="#2f6fd0"/><rect y="10" width="30" height="10" fill="#f5cf2e"/></svg></span>
+        <span>Українська</span>
+      </button>
+      <button class="lc" type="button" data-l="ru">
+        <span class="bw"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="6.5" fill="#2f5fc0"/><rect y="13.5" width="30" height="6.5" fill="#d8344a"/></svg></span>
+        <span>Русский</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="rulesView" hidden>
+<div class="wrap">
+  <div class="bar">
+    <button class="langbtn" id="langBtn" type="button"><svg id="langFlag" viewBox="0 0 30 20" aria-hidden="true"></svg><span id="langTxt">Сменить язык</span></button>
+    <button class="snowbtn" id="snowBtn" type="button" aria-pressed="true" aria-label="Снегопад: вкл/выкл">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17M9 3l3 3 3-3M9 21l3-3 3 3"/></svg>
+    </button>
+  </div>
+</div>
+
+<style>
+.hero{padding:14px 0 6px;text-align:center}
+.star{width:132px;height:88px;display:block;margin:0 auto 2px;overflow:visible}
+.star .rays{transform-origin:66px 44px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star .main{filter:drop-shadow(0 0 10px rgba(255,215,122,.9))}
+.hero h1{margin:0;font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(54px,17vw,96px);line-height:1;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff8e6 0%,#f6d48a 45%,#c9923a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.orn{display:block;width:min(86vw,320px);height:auto;margin:6px auto 14px}
+.pill{display:inline-block;padding:8px 24px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:rgba(4,16,12,.5)}
+.cd{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--cream)}
+.lead{margin:12px auto 0;max-width:30em;color:var(--mute);font-size:16px}
+.stats{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stats span{padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--cream);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}
+.stats b{color:#ffe08a;font-variant-numeric:tabular-nums}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <svg class="star" viewBox="0 0 132 88" aria-hidden="true">
+      <g class="rays" stroke="#f2c56b" stroke-width="1.4" stroke-linecap="round" opacity=".55"><path d="M66 8V26" transform="rotate(0 66 44)"/><path d="M66 18V26" transform="rotate(30 66 44)"/><path d="M66 8V26" transform="rotate(60 66 44)"/><path d="M66 18V26" transform="rotate(90 66 44)"/><path d="M66 8V26" transform="rotate(120 66 44)"/><path d="M66 18V26" transform="rotate(150 66 44)"/><path d="M66 8V26" transform="rotate(180 66 44)"/><path d="M66 18V26" transform="rotate(210 66 44)"/><path d="M66 8V26" transform="rotate(240 66 44)"/><path d="M66 18V26" transform="rotate(270 66 44)"/><path d="M66 8V26" transform="rotate(300 66 44)"/><path d="M66 18V26" transform="rotate(330 66 44)"/></g>
+      <path class="main" d="M66 10Q70 38 100 44Q70 50 66 78Q62 50 32 44Q62 38 66 10Z" fill="#ffd77a"/>
+      <path d="M66 27Q69 41 83 44Q69 47 66 61Q63 47 49 44Q63 41 66 27Z" fill="#fff8e6" transform="rotate(45 66 44)"/>
+      <circle cx="66" cy="44" r="4.5" fill="#fff"/>
+      <g transform="translate(16 26)"><path class="tw" d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" fill="#fff3c8"/></g>
+      <g transform="translate(116 62) scale(.8)"><path class="tw" d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" fill="#ffd77a" style="animation-delay:1.1s"/></g>
+    </svg>
+    <h1>Mirror RP</h1>
+    <svg class="orn" viewBox="0 0 320 48" fill="none" stroke-linecap="round" aria-hidden="true">
+      <g><path d="M14 24Q75 17 134 25" stroke="#c9923a" stroke-width="1.8"/><path d="M30 23l-9 -9M30 23l-9 9M44 22l-9 -9M44 22l-9 9M58 21l-9 -9M58 21l-9 9M72 21l-9 -9M72 21l-9 9M86 22l-9 -9M86 22l-9 9M100 23l-9 -9M100 23l-9 9M114 24l-9 -9M114 24l-9 9" stroke="#5fb894" stroke-width="2.2"/></g><g transform="matrix(-1 0 0 1 320 0)"><path d="M14 24Q75 17 134 25" stroke="#c9923a" stroke-width="1.8"/><path d="M30 23l-9 -9M30 23l-9 9M44 22l-9 -9M44 22l-9 9M58 21l-9 -9M58 21l-9 9M72 21l-9 -9M72 21l-9 9M86 22l-9 -9M86 22l-9 9M100 23l-9 -9M100 23l-9 9M114 24l-9 -9M114 24l-9 9" stroke="#5fb894" stroke-width="2.2"/></g>
+      <circle cx="145" cy="27" r="7" fill="#e0485f"/><circle cx="175" cy="27" r="7" fill="#e0485f"/><circle cx="160" cy="21" r="10" fill="#c4203f"/>
+      <circle cx="156.5" cy="17.5" r="2.6" fill="#fff" opacity=".7"/><circle cx="143" cy="25" r="1.8" fill="#fff" opacity=".7"/><circle cx="173" cy="25" r="1.8" fill="#fff" opacity=".7"/>
+    </svg>
+    <span class="pill" id="pill">Правила сервера</span>
+    <p class="lead" id="lead">Полный свод правил. Выберите раздел.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<style>
+.list{display:grid;gap:16px;padding:22px 0 26px}
+.card{--cc:#7fe0c6;position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;padding:18px 16px 18px 18px;border-radius:28px;color:var(--cream);
+  border:1px solid rgba(255,255,255,.3);background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 16px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .15s,border-color .15s,box-shadow .15s}
+.card::before{content:"";position:absolute;left:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,var(--cc) 0,transparent 68%);opacity:.3;pointer-events:none}
+.card>*{position:relative}
+.card:nth-child(4n+1){--cc:#ff7a95}.card:nth-child(4n+2){--cc:#ffcf66}.card:nth-child(4n+3){--cc:#4be3b0}.card:nth-child(4n+4){--cc:#7fb0ff}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.7);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 26px -4px var(--cc),inset 0 1px 0 rgba(255,255,255,.5)}
+.card:active{transform:scale(.985)}
+.ball{position:relative;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:28px;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);font-variant-numeric:tabular-nums;background:radial-gradient(circle at 35% 28%,#fff 0,var(--cc) 40%,rgba(0,0,0,.45) 135%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.28),inset 5px 6px 10px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.45),0 0 22px -4px var(--cc)}
+.ball::before{content:"";position:absolute;top:-8px;left:50%;width:18px;height:10px;margin-left:-9px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#c9923a,#ffe3a0,#c9923a)}
+.tx{flex:1;min-width:0;display:block}
+.ttl{display:block;font-family:var(--serif);font-weight:800;font-size:21px;line-height:1.2;text-wrap:balance}
+.pv{display:-webkit-box;margin-top:5px;font-size:13.5px;line-height:1.4;color:var(--mute);-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tx em{display:inline-block;margin-top:9px;padding:3px 11px;border:1px solid var(--cc);border-radius:999px;font-style:normal;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cc);background:rgba(2,12,9,.4)}
+.chev{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.chev svg{width:18px;height:18px;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ico{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+</style>
+<main class="wrap">
+  <div class="list" id="list"></div>
+</main>
+
+<style>
+.foot{padding:24px 0 36px;text-align:center}
+.tree{display:block;margin:0 auto;width:min(88vw,340px);background:none;border:0;padding:0;cursor:pointer}
+.tree svg{display:block;width:100%;height:auto;overflow:visible}
+.bl{animation:blink 1.9s ease-in-out infinite}
+.bl.b1{animation-delay:.45s}.bl.b2{animation-delay:.9s}.bl.b3{animation-delay:1.4s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.tstar{transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ffd77a)}
+@keyframes pulse{from{transform:scale(.93)}to{transform:scale(1.07)}}
+.greet{margin:18px 0 0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;color:var(--gold)}
+.note{margin:8px 0 0;color:var(--mute);font-size:13.5px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+        <p class="greet" id="greet">С Новым годом!</p>
+    <p class="note" id="note">Mirror RP</p>
+  </div>
+</footer>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:linear-gradient(180deg,#0e3a2d,#04100c 70%)}
+.sheet.on{display:flex}
+.sh{flex:none;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 18px;background:#0f3a2d;border-bottom:1.5px solid var(--gold2)}
+.sh .bn{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-family:var(--serif);font-weight:800;font-size:22px;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe9ae,#b0791f 78%);box-shadow:0 0 0 2px var(--gold)}
+.sh h2{margin:0;flex:1;font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:700;text-wrap:balance}
+.sh button{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(4,16,12,.6);cursor:pointer;display:grid;place-items:center}
+.sh button svg{width:24px;height:24px;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;fill:none}
+.sb{flex:1;overflow-y:auto;padding:18px 0 48px;-webkit-overflow-scrolling:touch}
+.about{margin:0 0 18px;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(255,255,255,.07);border-radius:0 14px 14px 0;color:var(--cream);font-size:16.5px}
+.about b{display:block;margin-bottom:3px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pt{--pc:#7fe0c6;position:relative;overflow:hidden;scroll-margin-top:14px;margin-bottom:22px;padding:22px 18px 8px;border-radius:30px;color:var(--cream);
+  background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pt:nth-of-type(4n+1){--pc:#ff8aa3}.pt:nth-of-type(4n+2){--pc:#ffcf66}.pt:nth-of-type(4n+3){--pc:#4be3b0}.pt:nth-of-type(4n+4){--pc:#7fb0ff}
+.pt.k-fine{--pc:#ffd66b}.pt.k-warn{--pc:#8fe08a}.pt.k-mute{--pc:#7fc3e6}.pt.k-jail{--pc:#a58ff0}.pt.k-ban{--pc:#f09a52}.pt.k-perm{--pc:#ff6b84}
+.pt::before{content:"";position:absolute;right:-50px;top:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0,transparent 68%);opacity:.32;pointer-events:none}
+.pt>*{position:relative}
+.wm{position:absolute;right:16px;top:4px;font-family:var(--serif);font-style:italic;font-weight:800;font-size:76px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2);pointer-events:none;font-variant-numeric:tabular-nums}
+.pt .k{display:inline-block;margin:0;padding:5px 14px;border-radius:999px;border:1px solid var(--pc);background:rgba(2,12,9,.45);color:var(--pc);font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-variant-numeric:tabular-nums;box-shadow:0 0 16px -4px var(--pc)}
+.pt h3{margin:12px 56px 18px 0;font-family:var(--serif);font-size:25px;line-height:1.2;font-weight:800;text-wrap:balance;
+  background:linear-gradient(180deg,#fff8e6 0%,#f6d48a 55%,#e0a947 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{--nc:#8fd6ff;position:relative;padding:2px 0 20px 52px;font-size:16.5px;line-height:1.55;color:#eaf3ef}
+.tl li.no{--nc:#ff6b84}.tl li.yes{--nc:#4be3b0}
+.tl li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(var(--nc),rgba(255,255,255,.06))}
+.tl li:last-child::after{display:none}
+.nd{position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff 0,var(--nc) 52%,rgba(0,0,0,.35) 135%);box-shadow:0 0 16px -2px var(--nc),inset 0 -3px 6px rgba(0,0,0,.2)}
+.nd svg{width:16px;height:16px;fill:none;stroke:#06224f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nd i{width:8px;height:8px;border-radius:2px;background:#06224f;transform:rotate(45deg)}
+.pen{margin:0 0 16px;font-size:16px;line-height:2.1;color:#e3efe9}
+.pen .sep{margin:0 4px;color:var(--mute);font-weight:700}
+.chip{display:inline-block;padding:1px 11px;border-radius:999px;font-weight:700;font-size:15.5px;line-height:1.55;border:1.5px solid}
+.chip.fine{color:#ffe28a;background:rgba(255,220,90,.12);border-color:#b99b3a}
+.chip.warn{color:#c9f0b0;background:rgba(140,220,100,.12);border-color:#6fa752}
+.chip.mute{color:#b5e1ff;background:rgba(90,170,255,.13);border-color:#4f8fd0}
+.chip.jail{color:#d9ccff;background:rgba(160,130,255,.14);border-color:#8d77d9}
+.chip.ban{color:#ffc58a;background:rgba(245,168,90,.14);border-color:#c98a45}
+.chip.perm{color:#ffb0c2;background:rgba(224,72,95,.18);border-color:#e0577a}
+.chip.note{color:#e3efe9;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+  <div class="sh">
+    <span class="bn" id="shN" aria-hidden="true"></span>
+    <h2 id="shT"></h2>
+    <button id="shX" type="button" aria-label="Закрыть раздел"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="sb" id="shB"><div class="wrap" id="shP"></div></div>
+</div>
+
+<script>
+/* ======== Описание разделов: название, чего касается, иконка ======== */
+const META_RU = {
+ 1:{t:"Общение",ic:"mega",d:"Оскорбления и угрозы, хулиганство, а также запрет пропаганды и гимнов."},
+ 2:{t:"ПДД-Правила дорожного движения",ic:"car",d:"Правила дорожного движения: парковка, скорость, ДТП, спецтранспорт, езда вне дорог и громкая музыка в авто."},
+ 3:{t:"Зелёные зоны",ic:"leaf",d:"Безопасные места: что нельзя делать там с оружием, драками, масками и пиротехникой."},
+ 4:{t:"Оружие и преступления против личности",ic:"aim",d:"Лицензии и хранение оружия, наркотики, сбыт, убийство, разбой и причинение телесных повреждений."},
+ 5:{t:"RP-нарушения и игровые термины",ic:"mask",d:"RDM, VDM, DM, PG, метагейминг, Combat Logging, Fail RP и другие нарушения ролевой игры."},
+ 6:{t:"Скины и внешний вид",ic:"users",d:"Какие скины запрещены, формы спецслужб и политическая символика."},
+ 7:{t:"Полиция: кафф, тайзер и полномочия",ic:"shield",d:"Когда сотрудник может надеть наручники, применить тайзер и силу, и что считается превышением полномочий."},
+ 8:{t:"Суд",ic:"scale",d:"Поведение в зале суда, обязанности судьи и сотрудников, ложные показания и неуважение к суду."},
+ 9:{t:"Голосовой чат",ic:"mic",d:"Изменение голоса, посторонние звуки, музыка и перебивание."},
+ 10:{t:"Коррупция",ic:"coin",d:"Предложение и принятие взятки, посредничество и сокрытие коррупции."},
+ 11:{t:"Частная территория",ic:"home",d:"Чужие дома и территории: проникновение, парковка, стрельба с участка и помехи экстренным службам."},
+ 12:{t:"Администрация",ic:"star",d:"Как вести себя с администрацией: оскорбления, неподчинение, обман, угрозы и выход из игры во время разбирательства."},
+ 13:{t:"Порядок задержания",ic:"cuffs",d:"Что обязан делать полицейский при задержании: права задержанного, видеофиксация, обыск, суд и КПЗ."},
+ 14:{t:"Ограбления и вандализм",ic:"bag",d:"Ограбления магазинов, заправок, банка, сейфов и автоматов, а также порча имущества."},
+ 15:{t:"Полиция и криминал",ic:"link",d:"Запрет совместных действий полиции и криминала, а также помощи гражданских полиции."},
+ 16:{t:"Похищения",ic:"lock",d:"Условия похищения человека, переговорщик, запреты и наказания."},
+ 17:{t:"Прочие запреты",ic:"code",d:"Рейдерство, спам, читы, баги, радар, неоплата штрафов, игра без войса, труднодоступные места и работа без фракции."},
+ 18:{t:"Снятие наручников отмычкой",ic:"key",d:"В каких ситуациях и местах нельзя снимать наручники отмычкой."},
+ 19:{t:"Конституция: права граждан",ic:"book",d:"Основные права игроков: жизнь, защита, суд, медпомощь, труд, и санкции за их нарушение."}
+};
+const ICONS = {
+ mega:"M3 10v4h4l7 4V6L7 10z M17 9c1.5 1 1.5 5 0 6",
+ car:"M4 16v-4l2-5h12l2 5v4z M4 16v2h3v-2 M17 16v2h3v-2 M7 12h10",
+ leaf:"M5 19c0-8 5-13 14-14 0 9-5 14-14 14z M5 19l7-7",
+ aim:"M12 6a6 6 0 100 12 6 6 0 000-12z M12 2v4 M12 18v4 M2 12h4 M18 12h4",
+ mask:"M4 5c5 2 11 2 16 0v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9z M8 11h2 M14 11h2 M9 15c2 1.5 4 1.5 6 0",
+ users:"M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3 3 0 010 6 M18 14c2 .8 3.5 2.6 3.5 5",
+ shield:"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M8.5 12l2.5 2.5 4.5-5",
+ scale:"M12 3v17 M7 20h10 M4 8h16 M4 8l-3 6h6z M20 8l-3 6h6z",
+ mic:"M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3z M5.5 11a6.5 6.5 0 0013 0 M12 17.5V21 M9 21h6",
+ coin:"M12 4a8 8 0 100 16 8 8 0 000-16z M9.5 10.5h5 M9.5 13.5h5",
+ home:"M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6",
+ star:"M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z",
+ cuffs:"M8 15a4 4 0 100-8 4 4 0 000 8z M16 17a4 4 0 100-8 4 4 0 000 8z M11 11l2 1",
+ bag:"M5 8h14l-1 12H6z M9 8V6a3 3 0 016 0v2",
+ link:"M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1 M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1",
+ lock:"M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 017 0v3",
+ code:"M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
+ key:"M8 15a4 4 0 110-8 4 4 0 010 8z M11 12h10 M17 12v3 M20 12v2",
+ book:"M12 6c-2-1.5-5-2-9-1.5V19c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V4.5C17 4 14 4.5 12 6z M12 6v14.5"
+};
+
+/* ======== RAW: текст правил. Формат: номер пункта, текст, строка НАКАЗАНИЕ ======== */
+const RAW_RU = `
+§1.1
+Оскорбления, буллинг, нарушение личного пространства. Уважайте других персонажей и не используйте оскорбления как способ отыгровки RP.
+НАКАЗАНИЕ: Предупреждение или штраф 5000€
+§1.2
+Оскорбление сотрудника при исполнении служебных обязанностей.
+НАКАЗАНИЕ: Штраф до 3500€
+§1.3
+Оскорбления родственников.
+НАКАЗАНИЕ: от 4 до 10 дня бана
+§1.4
+Упоминание родственников, а также любые высказывания в их сторону.
+НАКАЗАНИЕ: Предупреждение
+§1.5
+Угроза расправой или здоровью в реальной жизни.
+НАКАЗАНИЕ: бан 7 дней
+§1.6
+Мелкое хулиганство — оскорбительное приставание к гражданам, нецензурная брань в общественных местах, а также умышленные действия, нарушающие общественный порядок (поломка мелкого имущества, провокации).
+НАКАЗАНИЕ: Штраф от 3000 до 5000€
+§1.7
+Хулиганство — грубое нарушение общественного порядка с применением насилия, угрозой его применения или повреждением чужого имущества.
+НАКАЗАНИЕ: Штраф до 5000€
+§1.8
+Пропаганда — запрещено как-либо пропагандировать свои интересы, касающиеся политики номера СВО считаются пропагандой
+НАКАЗАНИЕ: бан 7 дней
+
+§2.1
+Неправильная парковка (не на парковках).
+НАКАЗАНИЕ: Штраф до 2500€
+§2.2
+Разворот в запрещённых местах (мосты, тоннели и т.д.).
+НАКАЗАНИЕ: Штраф до 2000€
+§2.3
+Езда по встречной полосе (кроме разрешённых случаев).
+НАКАЗАНИЕ: Штраф 2000€
+§2.4
+Невключённые фары в тёмное время суток / плохую видимость / за городом.
+НАКАЗАНИЕ: Штраф 3000€
+§2.5
+Проезд на красный сигнал светофора.
+НАКАЗАНИЕ: Автоматический штраф 100€
+§2.6
+Значительное превышение скорости (в городе 70км/ч, за городом до 120 км/ч).
+НАКАЗАНИЕ: Штраф 1500€
+§2.6.1
+непропуск спецтранспорта/автобусов, создание помех при стоянке.
+НАКАЗАНИЕ: Штраф 1000€
+§2.6.2
+Спричинение ДТП
+НАКАЗАНИЕ: Штраф 2500€ / КПЗ 10 минут
+§2.6.3
+ДТП, повлекшее травмы средней тяжести.
+НАКАЗАНИЕ: Штраф 3500€ / КПЗ 15 минут
+§2.6.4
+ДТП, повлекшее тяжкие травмы или смерть.
+НАКАЗАНИЕ: Штраф 5000€ / КПЗ 20 минут
+§2.7
+Объезд шлагбаума на железнодорожном переезде.
+НАКАЗАНИЕ: Штраф 4000€
+§2.8
+Неиспользование поворотников / аварийки при движении задним ходом.
+НАКАЗАНИЕ: Штраф до 1000€
+§2.9
+Движение вне дорог (поля, обочины и т.д.).
+НАКАЗАНИЕ: Штраф 2500€
+§2.10
+Неосторожная езда (виляние).
+НАКАЗАНИЕ: Штраф до 2500€
+§2.11
+Не снижение скорости до 30 км/ч перед пешеходным переходом.
+НАКАЗАНИЕ: Штраф 1500€ (водитель) / 2500€ (пешеходы)
+§2.12
+Нарушение очерёдности на круговом движении.
+НАКАЗАНИЕ: Штраф 2000€
+§2.13
+Обгон в запрещённых местах (переходы, сплошная линия и т.д.).
+НАКАЗАНИЕ: Штраф 1500€
+§2.14
+Побег с места ДТП.
+НАКАЗАНИЕ: Штраф €
+§2.15
+Движение мопедов/скутеров не по крайней правой полосе или по автомагистрали.
+НАКАЗАНИЕ: Штраф 4000€
+§2.16
+Сельскохозяйственный транспорт в городе.
+НАКАЗАНИЕ: Штраф 4000€ или бан до 1 суток
+§2.17
+игнорирование законного требования остановиться
+НАКАЗАНИЕ: Штраф 3500€
+§2.18
+Использование маячков без служебной необходимости.
+НАКАЗАНИЕ: Штраф 2500€
+§2.19
+Заезд в Автосервис (Тюнинг) во время погони запрещён.
+НАКАЗАНИЕ: бан 1 день
+§2.20
+Езда без колёс запрещена. (От 3 отсутствующих колёс, и правило действует только вне RP-процесса.)
+НАКАЗАНИЕ: Штраф 2000€
+§2.21
+Езда на арендованном мопеде с розыском.
+НАКАЗАНИЕ: 1 день
+§2.22
+Игнорирование просьбы остановиться от администрации (Админ кар).
+НАКАЗАНИЕ: Бан 1-3 суток
+§2.23
+Непредоставление преимущества спецтранспорту (скорая, полиция, пожарники) с включенными маячками.
+НАКАЗАНИЕ: Штраф 7000€ / КПЗ 15 минут
+§2.24
+Создание аварийной обстановки (принуждение других резко тормозить, маневрировать или уклоняться).
+НАКАЗАНИЕ: Штраф 5000€ / КПЗ 10 минут
+§2.25
+Громкая музыка в авто — включение громкой музыки в автомобиле возле жилых домов, в людных местах или в ночное время, если это мешает другим игрокам.
+НАКАЗАНИЕ: Штраф 3000€
+
+§3.1
+Нахождение с оружием в руках в зелёной зоне. ИСКЛЮЧЕНИЕ: для гос. фракций.
+НАКАЗАНИЕ: 1 день
+§3.2
+Провокация на конфликт, оскорбления, начинать драку в ЗЗ.
+НАКАЗАНИЕ: 2 дня
+§3.3
+Использование холодного/огнестрельного оружия в зелёной зоне.
+НАКАЗАНИЕ: от 1 дня до 7 дней
+§3.4
+Находиться в маске / скрывать лицо в ГЗ.
+НАКАЗАНИЕ: 1 день
+§3.5
+Использование пиротехники в зелёных зонах.
+НАКАЗАНИЕ: Перманентный бан
+
+§4.1
+Использование оружия без лицензии.
+НАКАЗАНИЕ: Штраф 3000€ / 10 минут КПЗ
+§4.2
+Открытое ношение оружия.
+НАКАЗАНИЕ: Штраф 5000€ / 15 минут КПЗ
+§4.3
+Использование оружия в людном месте.
+НАКАЗАНИЕ: Штраф 7000€ / 15 минут КПЗ
+§4.4
+Нападение на гос. служащего.
+НАКАЗАНИЕ: КПЗ 30 минут
+§4.5
+Использование огнестрельного оружия с целью сопротивления задержанию.
+НАКАЗАНИЕ: КПЗ 25 минут
+§4.6
+Хранение нелегального холодного оружия — хранение и ношение запрещённого оружия ближнего боя (кастеты, m9 bayonet, mathete, железная бита).
+НАКАЗАНИЕ: Штраф 3000€ + изъятие
+§4.7
+Хранение нелегального огнестрельного оружия — хранение любого огнестрельного оружия без действующей лицензии.
+НАКАЗАНИЕ: Штраф 5000€ + изъятие
+§4.8
+Хранение наркотических веществ — наличие при себе или в транспорте любых запрещённых наркотических средств.
+НАКАЗАНИЕ: КПЗ 15 минут + изъятие
+§4.9
+Хранение украденных и краденых вещей — наличие при себе или сбыт предметов, полученных в результате кражи, ограбления или взлома.
+НАКАЗАНИЕ: Штраф 3000€ + изъятие вещей
+§4.10
+Сбыт или продажа наркотиков — продажа, передача или покупка наркотических веществ у третьих лиц.
+НАКАЗАНИЕ: КПЗ 15 минут + изъятие
+§4.11
+Сбыт или продажа оружия — продажа, покупка или попытка торговли любым нелегальным оружием.
+НАКАЗАНИЕ: КПЗ 20 минут + изъятие
+§4.12
+Убийство человека — умышленное лишение жизни другого гражданина или гос. служащего.
+НАКАЗАНИЕ: КПЗ 25 минут
+§4.13
+Вооружённый разбой — нападение с целью хищения чужого имущества (денег, вещей), совершённое с применением оружия или предметов, используемых в качестве оружия.
+НАКАЗАНИЕ: КПЗ 15 минут
+§4.14
+Причинение лёгких телесных повреждений — нанесение побоев или лёгких травм (драка на кулаках, синяки, ссадины), не создающих угрозы для жизни.
+НАКАЗАНИЕ: Штраф 3000€
+§4.15
+Причинение телесных повреждений средней тяжести — нанесение травм средней тяжести без применения огнестрельного оружия (удары битой, переломы, длительное лечение).
+НАКАЗАНИЕ: КПЗ 10 минут
+§4.16
+Причинение тяжких телесных повреждений — нанесение опасных для жизни травм или увечий с применением оружия или предметов, используемых в качестве оружия.
+НАКАЗАНИЕ: КПЗ 15 минут
+
+§5.1
+RDM (Random DeathMatch) — нанесение урона кому-либо без причины.
+НАКАЗАНИЕ: бан 1-3 дня
+§5.2
+VDM (Vehicle DeathMatch) — нанесение урона транспортом.
+НАКАЗАНИЕ: бан 1-2 дня либо штраф 8000€
+§5.3
+DM (нападение без RP-причин), от 2 ударов.
+НАКАЗАНИЕ: бан 1-7 дней либо 8000€ (в зависимости от тяжести)
+§5.4
+RK (Revenge Kill) — мстить человеку на месте смерти.
+НАКАЗАНИЕ: бан 1 день
+§5.5
+PG (PowerGaming) — изображать из себя всемогущего и подобное.
+НАКАЗАНИЕ: бан 3 дня
+§5.6
+Отсутствие Fear RP (отсутствие страха перед огнестрельным оружием).
+НАКАЗАНИЕ: бан 2 дня либо штраф 6000€
+§5.7
+NRP (нереалистичное поведение).
+НАКАЗАНИЕ: бан 1-10 дней (в зависимости от ситуации)
+§5.8
+Combat Logging (выход из игры во время RP).
+НАКАЗАНИЕ: 10 дней
+§5.9
+MetaGaming.
+НАКАЗАНИЕ: Штраф 7500€ или бан 1 день
+§5.10
+Fail RP (Failure to RolePlay) - нереалистичное поведение, противоречащее логике и нормам реальной жизни.
+НАКАЗАНИЕ: бан 3 дня
+§5.11
+CopBaiting.
+НАКАЗАНИЕ: бан 2 дня
+§5.12
+Убийство AFK-персонажа.
+НАКАЗАНИЕ: бан 2 дня
+§5.13
+NRP Inventory — использование игрового инвентаря в обход логики реальной жизни (например, нескольких автоматов, пиротехники; исключение: печеньки, какао, яблоки, энергетики).
+НАКАЗАНИЕ: бан 1-3 дня
+§5.14
+DelayRP — намеренное затягивание RP-процесса без IC-причины (лимит на суд / досудебное — до 1 часа, на остальные RP-ситуации — до 20 минут).
+НАКАЗАНИЕ: бан 1-2 дня
+§5.15
+NonRP Behavior — обесценивание ценных вещей, например обесценивание автомобиля, то есть таран знаков, ломая свой автомобиль.
+НАКАЗАНИЕ: бан 2 дня
+§5.16
+ERP (Erotic RolePlay) - отыгровка действий сексуального или эротического характера.
+НАКАЗАНИЕ: бан 7 дней
+§5.17
+NonRP Heal - лечение без RP-отыгровок или прямо во время боя.
+НАКАЗАНИЕ: бан 2 дня
+§5.18
+NonRP Cop - действия сотрудника полиции, нарушающие логику RP или правила гос. структур.
+НАКАЗАНИЕ: бан 3 дня
+§5.19
+NonRP Drive - нереалистичное управление транспортным средством (на гиперкаре/суперкаре ехать по горам, езда на высокой скорости без колёс).
+НАКАЗАНИЕ: бан 2 дня
+§5.20
+Combat Medic - оказание медпомощи или поднятие игрока во время активной перестрелки.
+НАКАЗАНИЕ: бан 2 дня
+§5.21
+DB (DriveBy) - сбивать на машине человека.
+НАКАЗАНИЕ: бан 2 дня
+§5.22
+BH (BunnyHop) - прыжки во время движения для уклонения от пуль или выстрелов тайзера.
+НАКАЗАНИЕ: бан 3 дня
+§5.23
+TK (Team Kill) - нанесение урона или убийство участников своей фракции/команды.
+НАКАЗАНИЕ: бан 2 дня
+§5.24
+SK (Spawn Kill) - убийство на месте появления персонажа.
+НАКАЗАНИЕ: бан 2 дня
+§5.25
+Bypass Ban — обход блокировки аккаунта любыми способами.
+НАКАЗАНИЕ: Перманентный бан
+§5.26
+Bodyblock - намеренное блокирование движения игрока или транспорта своим персонажем.
+НАКАЗАНИЕ: бан 2 дня
+§5.27
+NonRP Cuff - надевание наручников на бегу/во время активного передвижения, засчитывается как PowerGaming.
+НАКАЗАНИЕ: бан 2 дня
+
+§6.1
+Оскорбительные скины, форма спецслужб для тех, кто не состоит во фракции, крупногабаритные скины.
+НАКАЗАНИЕ: бан 2 дня
+§6.2
+Скины животных без правильной отыгровки.
+НАКАЗАНИЕ: бан 5 дней
+§6.3
+Скины с политической символикой, флагами и прочим.
+НАКАЗАНИЕ: Перманентный бан
+§6.4
+Спец. службы и их формы — запрещено носить формы с какими-либо флагами / символами / позначками / гербами (исключение: украинский флаг, символы, позначки).
+НАКАЗАНИЕ: —
+
+§7.1
+Кафф без RP-причины.
+НАКАЗАНИЕ: бан 1 день
+§7.2
+Просмотр планшета для проверки без оснований.
+НАКАЗАНИЕ: бан 1 день
+§7.3
+Кафф ради мести/троллинга.
+НАКАЗАНИЕ: бан 3 дня
+§7.4
+Использование тайзера без RP-причин.
+НАКАЗАНИЕ: 6 часов - 2 дня
+§7.5
+Использование тайзера в green zone без причин.
+НАКАЗАНИЕ: бан 1-2 дня
+§7.6
+Применение силы без необходимости.
+НАКАЗАНИЕ: 6000€ либо 1 день бана
+§7.7
+Полицейский не имеет права грабить, а также совершать преступление за гражданского.
+НАКАЗАНИЕ: Снятие с должности
+§7.8
+Превышение должностных полномочий.
+НАКАЗАНИЕ: КПЗ 35 минут / снятие с должности
+§7.9
+Неподчинение законному требованию от гос. сотрудника.
+НАКАЗАНИЕ: Штраф 4000€ / КПЗ 10 минут
+
+§8.1
+Давление на судью/офицера/адвоката.
+НАКАЗАНИЕ: Штраф 3000€ / КПЗ 10 минут
+§8.2
+Покрывательство знакомых или друзей судьёй.
+НАКАЗАНИЕ: Снятие с должности
+§8.3
+Халатность со стороны судьи.
+НАКАЗАНИЕ: Штраф 3000€
+§8.4
+Использование судейских полномочий в личных целях.
+НАКАЗАНИЕ: Снятие с должности
+§8.5
+Неадекватное поведение в зале суда.
+НАКАЗАНИЕ: Штраф 5000€ / КПЗ 15 минут
+§8.6
+Перебивание судьи/адвоката.
+НАКАЗАНИЕ: Штраф 6000€ / КПЗ 10 минут
+§8.7
+Игнорирование решения суда.
+НАКАЗАНИЕ: Бан 1 день
+§8.8
+Игнорирование RP-замечания охраны суда.
+НАКАЗАНИЕ: Бан 1 день
+§8.9
+Кафф без RP-причин.
+НАКАЗАНИЕ: Бан 1 день
+§8.10
+Находиться на территории зала суда могут только адвокаты, прокуроры, судьи, офицеры, задержанные и свидетели.
+НАКАЗАНИЕ: КПЗ 10 минут
+§8.11
+Неявка судьи на судебное заседание. (В случае отсутствия или прибытия судьи с задержкой, судебный процесс отменяется, а конечное наказание для задержанного автоматически составляет 10 минут КПЗ.)
+НАКАЗАНИЕ: КПЗ 10 минут
+§8.12
+Помеха судебному процессу — попытки сорвать заседание, шумы, несанкционированное перемещение по залу суда или выкрики без разрешения судьи.
+НАКАЗАНИЕ: Штраф 4000€
+§8.13
+Некомпетентность должностного лица — грубое незнание законов, регламентов или халатное исполнение своих обязанностей сотрудником гос. структур, повлекшее нарушение прав граждан.
+НАКАЗАНИЕ: Выговор + 5000€
+§8.14
+Отказ от дачи показаний — уклонение или прямое чёткое требование отказаться от дачи показаний судье или следственным органам (за исключением использования права хранить молчание на этапе первичного допроса).
+НАКАЗАНИЕ: КПЗ 10 минут
+§8.15
+Ложные показания — умышленный обман суда или следствия, дача заведомо ложной информации или подделка фактов во время процесса.
+НАКАЗАНИЕ: КПЗ 15 минут
+§8.16
+Неуважение к суду — оскорбления участников процесса, неадекватное поведение, крики или нецензурная лексика во время судебного заседания.
+НАКАЗАНИЕ: Штраф 3000€ / +10 минут к текущему сроку КПЗ
+§8.17
+Помеха судебному процессу — попытки сорвать заседание, шумы, передвижения по залу без разрешения или выкрики с места.
+НАКАЗАНИЕ: Штраф 6000€
+
+§9.1
+Использование ПО для изменения голоса.
+НАКАЗАНИЕ: бан 5 дней
+§9.2
+Посторонние громкие звуки, музыка без согласия.
+НАКАЗАНИЕ: бан 3 дня
+§9.3
+Перебивание, создание шума в голосовом чате.
+НАКАЗАНИЕ: бан 2 дня
+
+§10.1
+Предложение взятки.
+НАКАЗАНИЕ: Штраф от 4000–16000€
+§10.2
+Принятие взятки.
+НАКАЗАНИЕ: Штраф 5500€ → снятие с должности
+§10.3
+Посредничество в коррупционных действиях.
+НАКАЗАНИЕ: Штраф 4000€ → снятие с должности
+§10.4
+Сокрытие коррупции.
+НАКАЗАНИЕ: Штраф 5000€
+
+§11.1
+Незаконное присвоение чужой территории.
+НАКАЗАНИЕ: КПЗ 10 минут
+§11.2
+Проникновение на чужую присвоенную территорию.
+НАКАЗАНИЕ: Предупреждение → штраф 4500€
+§11.3
+Отказ покинуть территорию чужого дома по требованию владельца или полиции.
+НАКАЗАНИЕ: Штраф 5000€ / 15 минут КПЗ
+§11.4
+Ведение стрельбы с территории частного дома по прохожим или проезжающему транспорту.
+НАКАЗАНИЕ: КПЗ 25 минут
+§11.5
+Парковка личного или рабочего транспорта на частной территории дома без согласия владельца.
+НАКАЗАНИЕ: Штраф 6000€
+§11.6
+Препятствование действиям экстренных служб.
+НАКАЗАНИЕ: Штраф 4500€
+
+§12.1
+Оскорбление администрации — мат, хамство и оскорбления админа в OOC / войсе / Discord / Telegram / чатах проекта.
+НАКАЗАНИЕ: 3 дня
+§12.2
+Оскорбление родных администрации — любые прямые или завуалированные упоминания, оскорбления и затрагивание родителей, родственников или близких людей администратора в OOC-чате, войсе, Discord или Telegram, чатах проекта.
+НАКАЗАНИЕ: 10 дней
+§12.3
+Неуважение и помеха работе — перебивание, хамство, провокации.
+НАКАЗАНИЕ: от 1 до 3 дней
+§12.4
+Неподчинение требованиям администрации — игнорирование или прямой отказ выполнять законные OOC-указания администратора (например, прекратить NonRP действия, предоставить откат, сменить NonRP скин).
+НАКАЗАНИЕ: от 2 до 4 дней
+§12.5
+Угрозы в адрес администрации — угрозы расправой в реале, доксом, деаноном или вредом серверу.
+НАКАЗАНИЕ: от 14 дней до ЧСП
+§12.6
+Обман администрации — ложь, скрытие фактов или подделка доказательств (скринов / откатов).
+НАКАЗАНИЕ: 10 дней
+§12.7
+Вмешательство в разборки — помехи третьих лиц проведению админ-разборок (стрельба, влезание в диалог).
+НАКАЗАНИЕ: от 3 до 7 дней
+§12.8
+Выход с игры во время разбирательства с администрацией.
+НАКАЗАНИЕ: 15 дней
+
+§13.1
+Непредставление (имя, звание, подразделение).
+НАКАЗАНИЕ: Штраф 1500€
+§13.2
+Отсутствие видеофиксации задержания.
+НАКАЗАНИЕ: Штраф 2500€
+§13.3
+Неразъяснение прав (Миранда).
+НАКАЗАНИЕ: Штраф 4500€
+§13.4
+Отсутствие описания состава преступления. Состав преступления: 1. дата и время задержания; 2. кто задержал; 3. обстоятельства задержания; 4-5. какие статьи были нарушены.
+НАКАЗАНИЕ: Штраф 2500€
+§13.5
+Неоглашение статей задержанному.
+НАКАЗАНИЕ: Штраф 3500€
+§13.6
+Порядок задержания.
+Задержание начинается с момента надевания наручников на гражданина.
+Сотрудник полиции обязан сразу после надевания наручников предъявить служебное удостоверение.
+Зачтение правила Миранды (прав задержанного) должно происходить строго до посадки гражданина в служебный автомобиль. Посадка в авто без зачтения Миранды является процессуальным нарушением (выговор / штраф сотруднику, но процесс не останавливается).
+Первичный обыск на месте задержания запрещён. Задержанный сразу транспортируется в здание суда / временную камеру.
+НАКАЗАНИЕ: Нарушение: выговор / штраф сотруднику
+§13.7
+Оказание медицинской помощи.
+Если у задержанного критический уровень здоровья (ранен, тяжело пострадал), сотрудник обязан оказать первую помощь на месте или вызвать медиков.
+Транспортировка тяжелораненого гражданина без оказания помощи запрещена.
+НАКАЗАНИЕ: Оказание помощи обязательно
+§13.8
+Предоставление прав и заседание суда.
+После доставки задержанного во временную камеру суда ему предоставляется право на 1 телефонный звонок продолжительностью до 3 минут.
+На приезд адвоката выделяется ровно 5 минут с момента вызова. Если адвокат не приехал или не ответил, задержанный защищает свои права на суде самостоятельно.
+В случае прибытия адвоката им с задержанным выделяется до 10 минут на конфиденциальную беседу перед заседанием.
+Обыск гражданина проводится исключительно в здании суда / временной камере в присутствии судьи или адвоката.
+При обыске изымается весь нелегал (огнестрельное, колюще-режущее оружие, взрывчатка). Ограничений по полу персонажа при обыске нет.
+Посадка в КПЗ осуществляется строго после завершения судебного процесса / вынесения приговора либо если судья не прибыл (10 минут).
+НАКАЗАНИЕ: Соблюдение процедуры
+§13.9
+Видеофиксация (боди-камера).
+Сотрудник обязан вести непрерывную видеозапись с момента начала задержания и до посадки в КПЗ.
+Срок хранения видеофиксации составляет 72 часа.
+Запись с дефектами (нет звука, битый файл, низкое качество) признаётся недействительной («сломанная боди-камера»).
+При отсутствии видеозаписи сотрудник получает дисциплинарный выговор в личное дело и штраф. Нарушения сотрудников не отменяют арест задержанного, если его вина была доказана.
+НАКАЗАНИЕ: Выговор в личное дело + штраф сотруднику
+
+§14.1
+Ограбление магазина.
+НАКАЗАНИЕ: Штраф 6500$ или КПЗ
+§14.2
+Ограбление заправки.
+НАКАЗАНИЕ: Штраф 6500$ или КПЗ
+§14.3
+Ограбление ювелирного магазина.
+НАКАЗАНИЕ: КПЗ 25 минут
+§14.4
+Ограбление сейфа.
+НАКАЗАНИЕ: КПЗ 10 минут
+§14.5
+Ограбление контейнера.
+НАКАЗАНИЕ: КПЗ 30 минут
+§14.6
+Ограбление банка.
+НАКАЗАНИЕ: КПЗ
+§14.7
+Ограбление торгового автомата.
+НАКАЗАНИЕ: Штраф 3000€
+§14.8
+Вандализм — умышленное повреждение или уничтожение имущества.
+НАКАЗАНИЕ: Штраф 3500€
+
+15.1
+Гражданскому запрещено садиться [на охраняемое / служебное место].
+НАКАЗАНИЕ: 1 день
+15.2
+Сотрудникам полиции запрещается иметь какие-либо контакты, договорённости или сотрудничество с криминальными фракциями и обычными криминальными лицами. ИСКЛЮЧЕНИЕ: НЕТ.
+НАКАЗАНИЕ: 1-3 дня
+15.3
+Гражданским лицам запрещается оказывать содействие сотрудникам правоохранительных органов.
+НАКАЗАНИЕ: 5 дней
+15.4
+Запрещено совместно с криминальными лицами участвовать в перестрелках, погонях и других RP-ситуациях против третьих лиц.
+НАКАЗАНИЕ: 2-4 дня
+15.5
+Запрещается во время погони садиться в транспортное средство к человеку, который не находится в розыске.
+НАКАЗАНИЕ: 1-3 дня
+
+§16.1
+Похищение осуществляется от двух человек, не менее!
+НАКАЗАНИЕ: Бан от 6 часов до 1 дня, по ситуации
+§16.2
+Не был вызван переговорщик на место похищения.
+НАКАЗАНИЕ: Бан от 6 часов до 2 дней
+§16.3
+Запрещено требовать что-либо у похищенного человека.
+НАКАЗАНИЕ: Бан от 6 часов до 1 дня
+§16.4
+Запрещено похищать самого переговорщика.
+НАКАЗАНИЕ: Бан от 6 часов до 3 дней
+§16.5
+Запрещено совершать похищения в Зелёных Зонах (Green Zone).
+НАКАЗАНИЕ: Бан от 6 часов до 3 дней
+§16.6
+На приезд переговорщика даётся 5 минут (после истечения времени с ним можно делать что угодно).
+НАКАЗАНИЕ: Соблюдение таймингов
+§16.7
+Похищение человека против его воли (посадить человека в машину против его воли считается уже похищением).
+НАКАЗАНИЕ: КПЗ 15 минут + 6000€ (пострадавшему)
+§16.8
+Попытка похищения человека против его воли.
+НАКАЗАНИЕ: КПЗ 10 минут + 4500€
+
+17.1
+Рейдерство (закидывание гранат/C4 на машины или по территории для нанесения урона).
+НАКАЗАНИЕ: Перманентный бан
+17.2
+Спам в чате, массовые приглашения в группы и т.д., реклама стороннего сервера.
+НАКАЗАНИЕ: Перманентный бан
+17.3
+Использование запрещённого ПО для получения преимущества.
+НАКАЗАНИЕ: Перманентный бан
+17.4
+Bug Abuse.
+НАКАЗАНИЕ: бан от 1 до 7 дней
+17.5
+Использование радара без разрешения администрации.
+НАКАЗАНИЕ: 2 дня
+17.6
+Неоплата штрафа.
+НАКАЗАНИЕ: За каждые неоплаченные 1к = 1 минута КПЗ
+17.7
+Игра без войса (неподтверждённый аккаунт либо из стран с ограничением на войс).
+НАКАЗАНИЕ: Сначала кик, потом перманентный бан
+17.8
+Труднодоступные места. Труднодоступными считаются крыши, не обозначенные как руфер-зоны, столбы, светофоры и т. д.
+НАКАЗАНИЕ: Кик → бан 1 день
+17.9
+Работа без фракций.
+НАКАЗАНИЕ: 3 дня
+
+§18.1
+Снятие / попытка снятия наручников отмычками с другого игрока во время активной перестрелки или погони.
+НАКАЗАНИЕ: 4 дня бана
+§18.2
+Снятие / попытка снятия наручников отмычкой с задержанного прямо в здании ПД, зале суда или КПЗ.
+НАКАЗАНИЕ: 7 дней бана
+§18.3
+Снятие / попытка снятия наручников с игрока отмычкой, находящегося внутри служебного автомобиля полиции.
+НАКАЗАНИЕ: 2 дня бана
+§18.4
+Снятие / попытка снятия наручников отмычкой с игрока во время проведения процессуальных действий (обыск, допрос).
+НАКАЗАНИЕ: 3 дня бана
+§18.5
+Снятие / попытка снятия наручников отмычкой без отыгровки или процесса взлома.
+НАКАЗАНИЕ: 5 дней бана
+§18.6
+Снятие / попытка снятия наручников с игрока на территории Зелёной Зоны (ЗЗ).
+НАКАЗАНИЕ: 7 дней бана
+§18.7
+Снятие наручников через текстуры / объекты — снятие наручников через стены, двери или любые другие текстуры и объекты.
+НАКАЗАНИЕ: 4 дня бана
+§18.8
+Снятие наручников в тяжело раненом состоянии — снятие наручников с игрока, находящегося в стадии нока (тяжёлого ранения).
+НАКАЗАНИЕ: 3 дня бана
+§18.9
+Взлом наручников в воде — взлом или снятие наручников во время плавания или нахождения в воде.
+НАКАЗАНИЕ: 3 дня бана
+
+§19.1
+Право на жизнь, свободу и перемещение — каждый имеет право на жизнь, личную неприкосновенность и свободное перемещение по городу.
+НАКАЗАНИЕ: За нарушение: штраф 5000€
+§19.2
+Право на защиту и правовую помощь — каждый задержанный имеет право на 1 телефонный звонок (или уведомление родных), право хранить молчание, а также право на адвоката до начала допроса или оформления.
+НАКАЗАНИЕ: Со стороны гос. служащих: выговор в личное дело + штраф 8000€
+§19.3
+Право на уважение, личную жизнь и имущество — запрещены несанкционированные обыски, проникновение в частную собственность или вмешательство в личную жизнь без законных оснований / ордера.
+НАКАЗАНИЕ: Со стороны гос. служащих: выговор в личное дело + 4500€
+§19.4
+Свобода слова и личного мнения — граждане имеют право свободно выражать своё мнение и использовать интернет без цензуры, если это не нарушает другие статьи.
+НАКАЗАНИЕ: За ограничение: штраф 3000€
+§19.5
+Право на брак и участие в выборах — каждый имеет право на добровольное вступление в брак, а также на участие в государственных референдумах и опросах.
+НАКАЗАНИЕ: За препятствование: штраф 4500€
+§19.6
+Презумпция невиновности — человек считается невиновным, пока его вина не доказана сотрудниками полиции / судом. Все сомнения трактуются в пользу гражданина.
+НАКАЗАНИЕ: Со стороны гос. служащих: выговор в личное дело + 6500€
+§19.7
+Право на медицинскую помощь — каждый человек (включая задержанных и преступников) имеет право на получение первой медицинской помощи при ранении или ухудшении самочувствия.
+НАКАЗАНИЕ: За отказ: штраф 4000€
+§19.8
+Право на честный и открытый суд — каждый гражданин имеет право обжаловать действия полиции и требовать открытого судебного разбирательства с предоставлением доказательств его вины (видеофиксации).
+НАКАЗАНИЕ: —
+§19.9
+Запрет на пытки и жестокое обращение — запрещено применять физическое насилие, пытки, а также унизительные действия по отношению к задержанным или гражданским.
+НАКАЗАНИЕ: Со стороны гос. служащих: выговор в личное дело + штраф 8000€
+§19.10
+Право на труд и предпринимательство — каждый гражданин имеет право свободно выбирать профессию и устраиваться на любую доступную работу без незаконных помех от третьих лиц или власти (при условии, что нет ЧСФ).
+НАКАЗАНИЕ: За препятствование: штраф 6000€
+`;
+/* ======== конец данных ======== */
+
+/* ======== Українська версія ======== */
+const META_UA = {
+ 1:{t:"Спілкування",d:"Образи й погрози, хуліганство, а також заборона пропаганди та гімнів."},
+ 2:{t:"ПДР-Правила дорожнього руху",d:"Правила дорожнього руху: паркування, швидкість, ДТП, спецтранспорт, їзда поза дорогами та гучна музика в авто."},
+ 3:{t:"Зелені зони",d:"Безпечні місця: що не можна робити там зі зброєю, бійками, масками та піротехнікою."},
+ 4:{t:"Зброя та злочини проти особи",d:"Ліцензії та зберігання зброї, наркотики, збут, вбивство, розбій і завдання тілесних ушкоджень."},
+ 5:{t:"RP-порушення та ігрові терміни",d:"RDM, VDM, DM, PG, метагеймінг, Combat Logging, Fail RP та інші порушення рольової гри."},
+ 6:{t:"Скіни та зовнішній вигляд",d:"Які скіни заборонені, форма спецслужб і політична символіка."},
+ 7:{t:"Поліція: кафф, тайзер і повноваження",d:"Коли співробітник може надіти наручники, застосувати тайзер і силу та що вважається перевищенням повноважень."},
+ 8:{t:"Суд",d:"Поведінка в залі суду, обов'язки судді та співробітників, неправдиві свідчення й неповага до суду."},
+ 9:{t:"Голосовий чат",d:"Зміна голосу, сторонні звуки, музика та перебивання."},
+ 10:{t:"Корупція",d:"Пропозиція та прийняття хабара, посередництво й приховування корупції."},
+ 11:{t:"Приватна територія",d:"Чужі будинки й території: проникнення, паркування, стрільба з ділянки та перешкоди екстреним службам."},
+ 12:{t:"Адміністрація",d:"Як поводитися з адміністрацією: образи, непокора, обман, погрози та вихід із гри під час розгляду."},
+ 13:{t:"Порядок затримання",d:"Що зобов'язаний робити поліцейський під час затримання: права затриманого, відеофіксація, обшук, суд і КПЗ."},
+ 14:{t:"Пограбування та вандалізм",d:"Пограбування магазинів, заправок, банку, сейфів і автоматів, а також псування майна."},
+ 15:{t:"Поліція та кримінал",d:"Заборона спільних дій поліції та кримінальних осіб, а також допомоги цивільних поліції."},
+ 16:{t:"Викрадення",d:"Умови викрадення людини, переговорник, заборони та покарання."},
+ 17:{t:"Інші заборони",d:"Рейдерство, спам, чити, баги, радар, несплата штрафів, гра без войсу, важкодоступні місця та робота без фракції."},
+ 18:{t:"Зняття наручників відмичкою",d:"У яких ситуаціях і місцях не можна знімати наручники відмичкою."},
+ 19:{t:"Конституція: права громадян",d:"Основні права гравців: життя, захист, суд, медична допомога, праця, і санкції за їх порушення."}
+};
+
+const RAW_UA = `
+§1.1
+Образи, булінг, порушення особистого простору. Поважайте інших персонажів і не використовуйте образи як спосіб відіграшу RP.
+ПОКАРАННЯ: Попередження або штраф 5000€
+§1.2
+Образа співробітника під час виконання службових обов'язків.
+ПОКАРАННЯ: Штраф до 3500€
+§1.3
+Образи родичів.
+ПОКАРАННЯ: від 4 до 10 днів бану
+§1.4
+Згадування родичів, а також будь-які висловлювання в їхній бік.
+ПОКАРАННЯ: Попередження
+§1.5
+Погроза розправою або здоров'ю в реальному житті.
+ПОКАРАННЯ: бан 7 днів
+§1.6
+Дрібне хуліганство — образливе чіпляння до громадян, нецензурна лайка в громадських місцях, а також умисні дії, що порушують громадський порядок (поломка дрібного майна, провокації).
+ПОКАРАННЯ: Штраф від 3000 до 5000€
+§1.7
+Хуліганство — грубе порушення громадського порядку із застосуванням насильства, погрозою його застосування або пошкодженням чужого майна.
+ПОКАРАННЯ: Штраф до 5000€
+§1.8
+Пропаганда — заборонено будь-яким чином пропагувати свої інтереси, що стосуються політики, номери СВО вважаються пропагандою
+ПОКАРАННЯ: бан 7 днів
+
+§2.1
+Неправильне паркування (не на парковках).
+ПОКАРАННЯ: Штраф до 2500€
+§2.2
+Розворот у заборонених місцях (мости, тунелі тощо).
+ПОКАРАННЯ: Штраф до 2000€
+§2.3
+Їзда зустрічною смугою (крім дозволених випадків).
+ПОКАРАННЯ: Штраф 2000€
+§2.4
+Невключені фари в темний час доби / погану видимість / за містом.
+ПОКАРАННЯ: Штраф 3000€
+§2.5
+Проїзд на червоне світло світлофора.
+ПОКАРАННЯ: Автоматичний штраф 100€
+§2.6
+Значне перевищення швидкості (у місті 70 км/год, за містом до 120 км/год).
+ПОКАРАННЯ: Штраф 1500€
+§2.6.1
+непропуск спецтранспорту/автобусів, створення перешкод під час стоянки.
+ПОКАРАННЯ: Штраф 1000€
+§2.6.2
+Спричинення ДТП
+ПОКАРАННЯ: Штраф 2500€ / КПЗ 10 хвилин
+§2.6.3
+ДТП, що спричинило травми середньої тяжкості.
+ПОКАРАННЯ: Штраф 3500€ / КПЗ 15 хвилин
+§2.6.4
+ДТП, що спричинило тяжкі травми або смерть.
+ПОКАРАННЯ: Штраф 5000€ / КПЗ 20 хвилин
+§2.7
+Об'їзд шлагбаума на залізничному переїзді.
+ПОКАРАННЯ: Штраф 4000€
+§2.8
+Невикористання поворотників / аварійки під час руху заднім ходом.
+ПОКАРАННЯ: Штраф до 1000€
+§2.9
+Рух поза дорогами (поля, узбіччя тощо).
+ПОКАРАННЯ: Штраф 2500€
+§2.10
+Необережна їзда (виляння).
+ПОКАРАННЯ: Штраф до 2500€
+§2.11
+Незнижена швидкість до 30 км/год перед пішохідним переходом.
+ПОКАРАННЯ: Штраф 1500€ (водій) / 2500€ (пішоходи)
+§2.12
+Порушення черговості на круговому русі.
+ПОКАРАННЯ: Штраф 2000€
+§2.13
+Обгін у заборонених місцях (переходи, суцільна лінія тощо).
+ПОКАРАННЯ: Штраф 1500€
+§2.14
+Втеча з місця ДТП.
+ПОКАРАННЯ: Штраф €
+§2.15
+Рух мопедів/скутерів не по крайній правій смузі або по автомагістралі.
+ПОКАРАННЯ: Штраф 4000€
+§2.16
+Сільськогосподарський транспорт у місті.
+ПОКАРАННЯ: Штраф 4000€ або бан до 1 доби
+§2.17
+ігнорування законної вимоги зупинитися
+ПОКАРАННЯ: Штраф 3500€
+§2.18
+Використання маячків без службової необхідності.
+ПОКАРАННЯ: Штраф 2500€
+§2.19
+Заїзд в Автосервіс (Тюнінг) під час погоні заборонений.
+ПОКАРАННЯ: бан 1 день
+§2.20
+Їзда без коліс заборонена. (Від 3 відсутніх коліс, і правило діє лише поза RP-процесом.)
+ПОКАРАННЯ: Штраф 2000€
+§2.21
+Їзда на орендованому мопеді з розшуком.
+ПОКАРАННЯ: 1 день
+§2.22
+Ігнорування прохання зупинитися від адміністрації (Адмін кар).
+ПОКАРАННЯ: Бан 1-3 доби
+§2.23
+Ненадання переваги спецтранспорту (швидка, поліція, пожежники) з увімкненими маячками.
+ПОКАРАННЯ: Штраф 7000€ / КПЗ 15 хвилин
+§2.24
+Створення аварійної обстановки (примушування інших різко гальмувати, маневрувати або ухилятися).
+ПОКАРАННЯ: Штраф 5000€ / КПЗ 10 хвилин
+§2.25
+Гучна музика в авто — увімкнення гучної музики в автомобілі біля житлових будинків, у людних місцях або в нічний час, якщо це заважає іншим гравцям.
+ПОКАРАННЯ: Штраф 3000€
+
+§3.1
+Перебування зі зброєю в руках у зеленій зоні. ВИНЯТОК: для держ. фракцій.
+ПОКАРАННЯ: 1 день
+§3.2
+Провокація на конфлікт, образи, початок бійки в ЗЗ.
+ПОКАРАННЯ: 2 дні
+§3.3
+Використання холодної/вогнепальної зброї в зеленій зоні.
+ПОКАРАННЯ: від 1 дня до 7 днів
+§3.4
+Перебувати в масці / приховувати обличчя в ЗЗ.
+ПОКАРАННЯ: 1 день
+§3.5
+Використання піротехніки в зелених зонах.
+ПОКАРАННЯ: Перманентний бан
+
+§4.1
+Використання зброї без ліцензії.
+ПОКАРАННЯ: Штраф 3000€ / 10 хвилин КПЗ
+§4.2
+Відкрите носіння зброї.
+ПОКАРАННЯ: Штраф 5000€ / 15 хвилин КПЗ
+§4.3
+Використання зброї в людному місці.
+ПОКАРАННЯ: Штраф 7000€ / 15 хвилин КПЗ
+§4.4
+Напад на держ. службовця.
+ПОКАРАННЯ: КПЗ 30 хвилин
+§4.5
+Використання вогнепальної зброї з метою опору затриманню.
+ПОКАРАННЯ: КПЗ 25 хвилин
+§4.6
+Зберігання нелегальної холодної зброї — зберігання та носіння забороненої зброї ближнього бою (кастети, m9 bayonet, mathete, залізна бита).
+ПОКАРАННЯ: Штраф 3000€ + вилучення
+§4.7
+Зберігання нелегальної вогнепальної зброї — зберігання будь-якої вогнепальної зброї без чинної ліцензії.
+ПОКАРАННЯ: Штраф 5000€ + вилучення
+§4.8
+Зберігання наркотичних речовин — наявність при собі або в транспорті будь-яких заборонених наркотичних засобів.
+ПОКАРАННЯ: КПЗ 15 хвилин + вилучення
+§4.9
+Зберігання вкрадених речей — наявність при собі або збут предметів, отриманих унаслідок крадіжки, пограбування або зламу.
+ПОКАРАННЯ: Штраф 3000€ + вилучення речей
+§4.10
+Збут або продаж наркотиків — продаж, передача або купівля наркотичних речовин у третіх осіб.
+ПОКАРАННЯ: КПЗ 15 хвилин + вилучення
+§4.11
+Збут або продаж зброї — продаж, купівля або спроба торгівлі будь-якою нелегальною зброєю.
+ПОКАРАННЯ: КПЗ 20 хвилин + вилучення
+§4.12
+Вбивство людини — умисне позбавлення життя іншого громадянина або держ. службовця.
+ПОКАРАННЯ: КПЗ 25 хвилин
+§4.13
+Збройний розбій — напад з метою розкрадання чужого майна (грошей, речей), здійснений із застосуванням зброї або предметів, що використовуються як зброя.
+ПОКАРАННЯ: КПЗ 15 хвилин
+§4.14
+Завдання легких тілесних ушкоджень — завдання побоїв або легких травм (бійка на кулаках, синці, садна), що не створюють загрози для життя.
+ПОКАРАННЯ: Штраф 3000€
+§4.15
+Завдання тілесних ушкоджень середньої тяжкості — завдання травм середньої тяжкості без застосування вогнепальної зброї (удари бітою, переломи, тривале лікування).
+ПОКАРАННЯ: КПЗ 10 хвилин
+§4.16
+Завдання тяжких тілесних ушкоджень — завдання небезпечних для життя травм або каліцтв із застосуванням зброї або предметів, що використовуються як зброя.
+ПОКАРАННЯ: КПЗ 15 хвилин
+
+§5.1
+RDM (Random DeathMatch) — завдання шкоди будь-кому без причини.
+ПОКАРАННЯ: бан 1-3 дні
+§5.2
+VDM (Vehicle DeathMatch) — завдання шкоди транспортом.
+ПОКАРАННЯ: бан 1-2 дні або штраф 8000€
+§5.3
+DM (напад без RP-причин), від 2 ударів.
+ПОКАРАННЯ: бан 1-7 днів або 8000€ (залежно від тяжкості)
+§5.4
+RK (Revenge Kill) — помста людині на місці смерті.
+ПОКАРАННЯ: бан 1 день
+§5.5
+PG (PowerGaming) — зображати з себе всемогутнього тощо.
+ПОКАРАННЯ: бан 3 дні
+§5.6
+Відсутність Fear RP (відсутність страху перед вогнепальною зброєю).
+ПОКАРАННЯ: бан 2 дні або штраф 6000€
+§5.7
+NRP (нереалістична поведінка).
+ПОКАРАННЯ: бан 1-10 днів (залежно від ситуації)
+§5.8
+Combat Logging (вихід із гри під час RP).
+ПОКАРАННЯ: 10 днів
+§5.9
+MetaGaming.
+ПОКАРАННЯ: Штраф 7500€ або бан 1 день
+§5.10
+Fail RP (Failure to RolePlay) - нереалістична поведінка, що суперечить логіці та нормам реального життя.
+ПОКАРАННЯ: бан 3 дні
+§5.11
+CopBaiting.
+ПОКАРАННЯ: бан 2 дні
+§5.12
+Вбивство AFK-персонажа.
+ПОКАРАННЯ: бан 2 дні
+§5.13
+NRP Inventory — використання ігрового інвентарю в обхід логіки реального життя (наприклад, кількох автоматів, піротехніки; виняток: печиво, какао, яблука, енергетики).
+ПОКАРАННЯ: бан 1-3 дні
+§5.14
+DelayRP — навмисне затягування RP-процесу без IC-причини (ліміт на суд / досудове — до 1 години, на решту RP-ситуацій — до 20 хвилин).
+ПОКАРАННЯ: бан 1-2 дні
+§5.15
+NonRP Behavior — знецінення цінних речей, наприклад знецінення автомобіля, тобто таран знаків, ламаючи свій автомобіль.
+ПОКАРАННЯ: бан 2 дні
+§5.16
+ERP (Erotic RolePlay) - відіграш дій сексуального чи еротичного характеру.
+ПОКАРАННЯ: бан 7 днів
+§5.17
+NonRP Heal - лікування без RP-відіграшів або прямо під час бою.
+ПОКАРАННЯ: бан 2 дні
+§5.18
+NonRP Cop - дії співробітника поліції, що порушують логіку RP або правила держ. структур.
+ПОКАРАННЯ: бан 3 дні
+§5.19
+NonRP Drive - нереалістичне керування транспортним засобом (на гіперкарі/суперкарі їхати по горах, їзда на високій швидкості без коліс).
+ПОКАРАННЯ: бан 2 дні
+§5.20
+Combat Medic - надання медичної допомоги або підняття гравця під час активної перестрілки.
+ПОКАРАННЯ: бан 2 дні
+§5.21
+DB (DriveBy) - збивати на машині людину.
+ПОКАРАННЯ: бан 2 дні
+§5.22
+BH (BunnyHop) - стрибки під час руху для ухилення від куль або пострілів тайзера.
+ПОКАРАННЯ: бан 3 дні
+§5.23
+TK (Team Kill) - завдання шкоди або вбивство учасників своєї фракції/команди.
+ПОКАРАННЯ: бан 2 дні
+§5.24
+SK (Spawn Kill) - вбивство на місці появи персонажа.
+ПОКАРАННЯ: бан 2 дні
+§5.25
+Bypass Ban — обхід блокування акаунта будь-якими способами.
+ПОКАРАННЯ: Перманентний бан
+§5.26
+Bodyblock - навмисне блокування руху гравця або транспорту своїм персонажем.
+ПОКАРАННЯ: бан 2 дні
+§5.27
+NonRP Cuff - надягання наручників на бігу/під час активного пересування, зараховується як PowerGaming.
+ПОКАРАННЯ: бан 2 дні
+
+§6.1
+Образливі скіни, форма спецслужб для тих, хто не перебуває у фракції, великогабаритні скіни.
+ПОКАРАННЯ: бан 2 дні
+§6.2
+Скіни тварин без правильного відіграшу.
+ПОКАРАННЯ: бан 5 днів
+§6.3
+Скіни з політичною символікою, прапорами тощо.
+ПОКАРАННЯ: Перманентний бан
+§6.4
+Спец. служби та їхня форма — заборонено носити форму з будь-якими прапорами / символами / позначками / гербами (виняток: український прапор, символи, позначки).
+ПОКАРАННЯ: —
+
+§7.1
+Кафф без RP-причини.
+ПОКАРАННЯ: бан 1 день
+§7.2
+Перегляд планшета для перевірки без підстав.
+ПОКАРАННЯ: бан 1 день
+§7.3
+Кафф заради помсти/тролінгу.
+ПОКАРАННЯ: бан 3 дні
+§7.4
+Використання тайзера без RP-причин.
+ПОКАРАННЯ: 6 годин - 2 дні
+§7.5
+Використання тайзера в green zone без причин.
+ПОКАРАННЯ: бан 1-2 дні
+§7.6
+Застосування сили без необхідності.
+ПОКАРАННЯ: 6000€ або 1 день бану
+§7.7
+Поліцейський не має права грабувати, а також вчиняти злочин замість цивільного.
+ПОКАРАННЯ: Зняття з посади
+§7.8
+Перевищення службових повноважень.
+ПОКАРАННЯ: КПЗ 35 хвилин / зняття з посади
+§7.9
+Непокора законній вимозі держ. співробітника.
+ПОКАРАННЯ: Штраф 4000€ / КПЗ 10 хвилин
+
+§8.1
+Тиск на суддю/офіцера/адвоката.
+ПОКАРАННЯ: Штраф 3000€ / КПЗ 10 хвилин
+§8.2
+Покривання знайомих або друзів суддею.
+ПОКАРАННЯ: Зняття з посади
+§8.3
+Недбалість з боку судді.
+ПОКАРАННЯ: Штраф 3000€
+§8.4
+Використання суддівських повноважень в особистих цілях.
+ПОКАРАННЯ: Зняття з посади
+§8.5
+Неадекватна поведінка в залі суду.
+ПОКАРАННЯ: Штраф 5000€ / КПЗ 15 хвилин
+§8.6
+Перебивання судді/адвоката.
+ПОКАРАННЯ: Штраф 6000€ / КПЗ 10 хвилин
+§8.7
+Ігнорування рішення суду.
+ПОКАРАННЯ: Бан 1 день
+§8.8
+Ігнорування RP-зауваження охорони суду.
+ПОКАРАННЯ: Бан 1 день
+§8.9
+Кафф без RP-причин.
+ПОКАРАННЯ: Бан 1 день
+§8.10
+Перебувати на території залу суду можуть тільки адвокати, прокурори, судді, офіцери, затримані та свідки.
+ПОКАРАННЯ: КПЗ 10 хвилин
+§8.11
+Неявка судді на судове засідання. (У разі відсутності або прибуття судді із запізненням судовий процес скасовується, а кінцеве покарання для затриманого автоматично становить 10 хвилин КПЗ.)
+ПОКАРАННЯ: КПЗ 10 хвилин
+§8.12
+Перешкода судовому процесу — спроби зірвати засідання, шуми, несанкціоноване переміщення залом суду або вигуки без дозволу судді.
+ПОКАРАННЯ: Штраф 4000€
+§8.13
+Некомпетентність посадової особи — грубе незнання законів, регламентів або недбале виконання своїх обов'язків співробітником держ. структур, що спричинило порушення прав громадян.
+ПОКАРАННЯ: Догана + 5000€
+§8.14
+Відмова від давання свідчень — ухилення або пряма чітка вимога відмовитися від давання свідчень судді або слідчим органам (за винятком використання права зберігати мовчання на етапі первинного допиту).
+ПОКАРАННЯ: КПЗ 10 хвилин
+§8.15
+Неправдиві свідчення — умисний обман суду або слідства, давання завідомо неправдивої інформації або підробка фактів під час процесу.
+ПОКАРАННЯ: КПЗ 15 хвилин
+§8.16
+Неповага до суду — образи учасників процесу, неадекватна поведінка, крики або нецензурна лексика під час судового засідання.
+ПОКАРАННЯ: Штраф 3000€ / +10 хвилин до поточного терміну КПЗ
+§8.17
+Перешкода судовому процесу — спроби зірвати засідання, шуми, пересування залом без дозволу або вигуки з місця.
+ПОКАРАННЯ: Штраф 6000€
+
+§9.1
+Використання ПЗ для зміни голосу.
+ПОКАРАННЯ: бан 5 днів
+§9.2
+Сторонні гучні звуки, музика без згоди.
+ПОКАРАННЯ: бан 3 дні
+§9.3
+Перебивання, створення шуму в голосовому чаті.
+ПОКАРАННЯ: бан 2 дні
+
+§10.1
+Пропозиція хабара.
+ПОКАРАННЯ: Штраф від 4000–16000€
+§10.2
+Прийняття хабара.
+ПОКАРАННЯ: Штраф 5500€ → зняття з посади
+§10.3
+Посередництво в корупційних діях.
+ПОКАРАННЯ: Штраф 4000€ → зняття з посади
+§10.4
+Приховування корупції.
+ПОКАРАННЯ: Штраф 5000€
+
+§11.1
+Незаконне привласнення чужої території.
+ПОКАРАННЯ: КПЗ 10 хвилин
+§11.2
+Проникнення на чужу привласнену територію.
+ПОКАРАННЯ: Попередження → штраф 4500€
+§11.3
+Відмова залишити територію чужого будинку на вимогу власника або поліції.
+ПОКАРАННЯ: Штраф 5000€ / 15 хвилин КПЗ
+§11.4
+Ведення стрільби з території приватного будинку по перехожих або транспорту, що проїжджає.
+ПОКАРАННЯ: КПЗ 25 хвилин
+§11.5
+Паркування особистого або робочого транспорту на приватній території будинку без згоди власника.
+ПОКАРАННЯ: Штраф 6000€
+§11.6
+Перешкоджання діям екстрених служб.
+ПОКАРАННЯ: Штраф 4500€
+
+§12.1
+Образа адміністрації — мат, хамство та образи адміна в OOC / войсі / Discord / Telegram / чатах проєкту.
+ПОКАРАННЯ: 3 дні
+§12.2
+Образа рідних адміністрації — будь-які прямі або завуальовані згадки, образи та зачіпання батьків, родичів або близьких людей адміністратора в OOC-чаті, войсі, Discord або Telegram, чатах проєкту.
+ПОКАРАННЯ: 10 днів
+§12.3
+Неповага і перешкода роботі — перебивання, хамство, провокації.
+ПОКАРАННЯ: від 1 до 3 днів
+§12.4
+Непокора вимогам адміністрації — ігнорування або пряма відмова виконувати законні OOC-вказівки адміністратора (наприклад, припинити NonRP дії, надати відкат, змінити NonRP скін).
+ПОКАРАННЯ: від 2 до 4 днів
+§12.5
+Погрози на адресу адміністрації — погрози розправою в реалі, доксом, деаноном або шкодою серверу.
+ПОКАРАННЯ: від 14 днів до ЧСП
+§12.6
+Обман адміністрації — брехня, приховування фактів або підробка доказів (скринів / відкатів).
+ПОКАРАННЯ: 10 днів
+§12.7
+Втручання в розбірки — перешкоди третіх осіб проведенню адмін-розбірок (стрільба, влізання в діалог).
+ПОКАРАННЯ: від 3 до 7 днів
+§12.8
+Вихід із гри під час розгляду з адміністрацією.
+ПОКАРАННЯ: 15 днів
+
+§13.1
+Непредставлення (ім'я, звання, підрозділ).
+ПОКАРАННЯ: Штраф 1500€
+§13.2
+Відсутність відеофіксації затримання.
+ПОКАРАННЯ: Штраф 2500€
+§13.3
+Нероз'яснення прав (Міранда).
+ПОКАРАННЯ: Штраф 4500€
+§13.4
+Відсутність опису складу злочину. Склад злочину: 1. дата і час затримання; 2. хто затримав; 3. обставини затримання; 4-5. які статті було порушено.
+ПОКАРАННЯ: Штраф 2500€
+§13.5
+Неоголошення статей затриманому.
+ПОКАРАННЯ: Штраф 3500€
+§13.6
+Порядок затримання.
+Затримання починається з моменту надягання наручників на громадянина.
+Співробітник поліції зобов'язаний одразу після надягання наручників пред'явити службове посвідчення.
+Зачитування правила Міранди (прав затриманого) має відбуватися суворо до посадки громадянина в службовий автомобіль. Посадка в авто без зачитування Міранди є процесуальним порушенням (догана / штраф співробітнику, але процес не зупиняється).
+Первинний обшук на місці затримання заборонений. Затриманого одразу транспортують до будівлі суду / тимчасової камери.
+ПОКАРАННЯ: Порушення: догана / штраф співробітнику
+§13.7
+Надання медичної допомоги.
+Якщо в затриманого критичний рівень здоров'я (поранений, тяжко постраждав), співробітник зобов'язаний надати першу допомогу на місці або викликати медиків.
+Транспортування тяжкопораненого громадянина без надання допомоги заборонене.
+ПОКАРАННЯ: Надання допомоги обов'язкове
+§13.8
+Надання прав і засідання суду.
+Після доставлення затриманого до тимчасової камери суду йому надається право на 1 телефонний дзвінок тривалістю до 3 хвилин.
+На приїзд адвоката виділяється рівно 5 хвилин із моменту виклику. Якщо адвокат не приїхав або не відповів, затриманий захищає свої права на суді самостійно.
+У разі прибуття адвоката їм із затриманим виділяється до 10 хвилин на конфіденційну розмову перед засіданням.
+Обшук громадянина проводиться виключно в будівлі суду / тимчасовій камері за присутності судді або адвоката.
+Під час обшуку вилучається весь нелегал (вогнепальна, колюче-ріжуча зброя, вибухівка). Обмежень за статтю персонажа під час обшуку немає.
+Посадка в КПЗ здійснюється суворо після завершення судового процесу / винесення вироку або якщо суддя не прибув (10 хвилин).
+ПОКАРАННЯ: Дотримання процедури
+§13.9
+Відеофіксація (боді-камера).
+Співробітник зобов'язаний вести безперервний відеозапис із моменту початку затримання і до посадки в КПЗ.
+Термін зберігання відеофіксації становить 72 години.
+Запис із дефектами (немає звуку, битий файл, низька якість) визнається недійсним («зламана боді-камера»).
+За відсутності відеозапису співробітник отримує дисциплінарну догану в особову справу і штраф. Порушення співробітників не скасовують арешт затриманого, якщо його провину було доведено.
+ПОКАРАННЯ: Догана в особову справу + штраф співробітнику
+
+§14.1
+Пограбування магазину.
+ПОКАРАННЯ: Штраф 6500$ або КПЗ
+§14.2
+Пограбування заправки.
+ПОКАРАННЯ: Штраф 6500$ або КПЗ
+§14.3
+Пограбування ювелірного магазину.
+ПОКАРАННЯ: КПЗ 25 хвилин
+§14.4
+Пограбування сейфа.
+ПОКАРАННЯ: КПЗ 10 хвилин
+§14.5
+Пограбування контейнера.
+ПОКАРАННЯ: КПЗ 30 хвилин
+§14.6
+Пограбування банку.
+ПОКАРАННЯ: КПЗ
+§14.7
+Пограбування торгового автомата.
+ПОКАРАННЯ: Штраф 3000€
+§14.8
+Вандалізм — умисне пошкодження або знищення майна.
+ПОКАРАННЯ: Штраф 3500€
+
+15.1
+Цивільному заборонено сідати [на охоронюване / службове місце].
+ПОКАРАННЯ: 1 день
+15.2
+Співробітникам поліції забороняється мати будь-які контакти, домовленості або співпрацю з кримінальними фракціями та звичайними кримінальними особами. ВИНЯТОК: НЕМАЄ.
+ПОКАРАННЯ: 1-3 дні
+15.3
+Цивільним особам забороняється надавати сприяння співробітникам правоохоронних органів.
+ПОКАРАННЯ: 5 днів
+15.4
+Заборонено спільно з кримінальними особами брати участь у перестрілках, погонях та інших RP-ситуаціях проти третіх осіб.
+ПОКАРАННЯ: 2-4 дні
+15.5
+Забороняється під час погоні сідати в транспортний засіб до людини, яка не перебуває в розшуку.
+ПОКАРАННЯ: 1-3 дні
+
+§16.1
+Викрадення здійснюється від двох осіб, не менше!
+ПОКАРАННЯ: Бан від 6 годин до 1 дня, за ситуацією
+§16.2
+Не було викликано переговорника на місце викрадення.
+ПОКАРАННЯ: Бан від 6 годин до 2 днів
+§16.3
+Заборонено вимагати що-небудь у викраденої людини.
+ПОКАРАННЯ: Бан від 6 годин до 1 дня
+§16.4
+Заборонено викрадати самого переговорника.
+ПОКАРАННЯ: Бан від 6 годин до 3 днів
+§16.5
+Заборонено здійснювати викрадення в Зелених Зонах (Green Zone).
+ПОКАРАННЯ: Бан від 6 годин до 3 днів
+§16.6
+На приїзд переговорника дається 5 хвилин (після спливу часу з ним можна робити що завгодно).
+ПОКАРАННЯ: Дотримання таймінгів
+§16.7
+Викрадення людини проти її волі (посадити людину в машину проти її волі вважається вже викраденням).
+ПОКАРАННЯ: КПЗ 15 хвилин + 6000€ (потерпілому)
+§16.8
+Спроба викрадення людини проти її волі.
+ПОКАРАННЯ: КПЗ 10 хвилин + 4500€
+
+17.1
+Рейдерство (закидання гранат/C4 на машини або по території для завдання шкоди).
+ПОКАРАННЯ: Перманентний бан
+17.2
+Спам у чаті, масові запрошення в групи тощо, реклама стороннього сервера.
+ПОКАРАННЯ: Перманентний бан
+17.3
+Використання забороненого ПЗ для отримання переваги.
+ПОКАРАННЯ: Перманентний бан
+17.4
+Bug Abuse.
+ПОКАРАННЯ: бан від 1 до 7 днів
+17.5
+Використання радара без дозволу адміністрації.
+ПОКАРАННЯ: 2 дні
+17.6
+Несплата штрафу.
+ПОКАРАННЯ: За кожні несплачені 1к = 1 хвилина КПЗ
+17.7
+Гра без войсу (непідтверджений акаунт або з країн з обмеженням на войс).
+ПОКАРАННЯ: Спочатку кік, потім перманентний бан
+17.8
+Важкодоступні місця. Важкодоступними вважаються дахи, не позначені як руфер-зони, стовпи, світлофори тощо.
+ПОКАРАННЯ: Кік → бан 1 день
+17.9
+Робота без фракцій.
+ПОКАРАННЯ: 3 дні
+
+§18.1
+Зняття / спроба зняття наручників відмичками з іншого гравця під час активної перестрілки або погоні.
+ПОКАРАННЯ: 4 дні бану
+§18.2
+Зняття / спроба зняття наручників відмичкою із затриманого прямо в будівлі ПД, залі суду або КПЗ.
+ПОКАРАННЯ: 7 днів бану
+§18.3
+Зняття / спроба зняття наручників з гравця відмичкою, який перебуває всередині службового автомобіля поліції.
+ПОКАРАННЯ: 2 дні бану
+§18.4
+Зняття / спроба зняття наручників відмичкою з гравця під час проведення процесуальних дій (обшук, допит).
+ПОКАРАННЯ: 3 дні бану
+§18.5
+Зняття / спроба зняття наручників відмичкою без відіграшу або процесу злому.
+ПОКАРАННЯ: 5 днів бану
+§18.6
+Зняття / спроба зняття наручників з гравця на території Зеленої Зони (ЗЗ).
+ПОКАРАННЯ: 7 днів бану
+§18.7
+Зняття наручників через текстури / об'єкти — зняття наручників крізь стіни, двері або будь-які інші текстури й об'єкти.
+ПОКАРАННЯ: 4 дні бану
+§18.8
+Зняття наручників у тяжкопораненому стані — зняття наручників з гравця, який перебуває в стадії нока (тяжкого поранення).
+ПОКАРАННЯ: 3 дні бану
+§18.9
+Злам наручників у воді — злам або зняття наручників під час плавання або перебування у воді.
+ПОКАРАННЯ: 3 дні бану
+
+§19.1
+Право на життя, свободу та пересування — кожен має право на життя, особисту недоторканність і вільне пересування містом.
+ПОКАРАННЯ: За порушення: штраф 5000€
+§19.2
+Право на захист і правову допомогу — кожен затриманий має право на 1 телефонний дзвінок (або повідомлення рідних), право зберігати мовчання, а також право на адвоката до початку допиту або оформлення.
+ПОКАРАННЯ: З боку держ. службовців: догана в особову справу + штраф 8000€
+§19.3
+Право на повагу, особисте життя і майно — заборонені несанкціоновані обшуки, проникнення в приватну власність або втручання в особисте життя без законних підстав / ордера.
+ПОКАРАННЯ: З боку держ. службовців: догана в особову справу + 4500€
+§19.4
+Свобода слова та особистої думки — громадяни мають право вільно висловлювати свою думку та користуватися інтернетом без цензури, якщо це не порушує інші статті.
+ПОКАРАННЯ: За обмеження: штраф 3000€
+§19.5
+Право на шлюб і участь у виборах — кожен має право на добровільний шлюб, а також на участь у державних референдумах і опитуваннях.
+ПОКАРАННЯ: За перешкоджання: штраф 4500€
+§19.6
+Презумпція невинуватості — людина вважається невинуватою, доки її вину не доведено співробітниками поліції / судом. Усі сумніви трактуються на користь громадянина.
+ПОКАРАННЯ: З боку держ. службовців: догана в особову справу + 6500€
+§19.7
+Право на медичну допомогу — кожна людина (включно із затриманими та злочинцями) має право на отримання першої медичної допомоги в разі поранення або погіршення самопочуття.
+ПОКАРАННЯ: За відмову: штраф 4000€
+§19.8
+Право на чесний і відкритий суд — кожен громадянин має право оскаржити дії поліції та вимагати відкритого судового розгляду з наданням доказів його вини (відеофіксації).
+ПОКАРАННЯ: —
+§19.9
+Заборона катувань і жорстокого поводження — заборонено застосовувати фізичне насильство, катування, а також принизливі дії щодо затриманих або цивільних.
+ПОКАРАННЯ: З боку держ. службовців: догана в особову справу + штраф 8000€
+§19.10
+Право на працю та підприємництво — кожен громадянин має право вільно обирати професію та влаштовуватися на будь-яку доступну роботу без незаконних перешкод від третіх осіб або влади (за умови, що немає ЧСФ).
+ПОКАРАННЯ: За перешкоджання: штраф 6000€
+`;
+
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s).toLowerCase().replace(/ё/g,"е");
+const plural = (n,f) => (n%10===1&&n%100!==11) ? f[0] : ([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)) ? f[1] : f[2];
+const icon = (n,cls) => `<svg class="${cls||"ico"}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+
+/* ======== Тексты интерфейса ======== */
+const I18N = {
+ ru:{ bar:"Правила сервера", lead:"Полный свод правил. Выберите раздел.",
+  ph:"Номер пункта, слово или ситуация", qlab:"Поиск по правилам", clear:"Очистить",
+  none:"Ничего не найдено. Попробуйте другое слово или номер пункта.", about:"Чего касается", point:"Пункт",
+  pen:"Наказание:", close:"Закрыть раздел", change:"Сменить язык", match:"Совпадений", found:"Найдено", inw:"в", or:"или",
+  pts:["пункт","пункта","пунктов"], secs:["разделе","разделах","разделах"], days:["день","дня","дней"],
+  snow:"Снегопад: вкл/выкл", tree:"Новогодняя ёлка. Нажмите, чтобы запустить снегопад",
+  pillNY:y=>"С наступающим "+y, pillJan:y=>"С Новым "+y+" годом", cdLt:"До Нового года меньше суток",
+  cd:(d,w)=>`До Нового года ${d} ${w}`, greet:"С Новым годом!", greetNY:"С наступающим Новым годом!" },
+ ua:{ bar:"Правила сервера", lead:"Повний звід правил. Оберіть розділ.",
+  ph:"Номер пункту, слово або ситуація", qlab:"Пошук за правилами", clear:"Очистити",
+  none:"Нічого не знайдено. Спробуйте інше слово або номер пункту.", about:"Що стосується", point:"Пункт",
+  pen:"Покарання:", close:"Закрити розділ", change:"Змінити мову", match:"Збігів", found:"Знайдено", inw:"у", or:"або",
+  pts:["пункт","пункти","пунктів"], secs:["розділі","розділах","розділах"], days:["день","дні","днів"],
+  snow:"Снігопад: увімк/вимк", tree:"Новорічна ялинка. Натисніть, щоб запустити снігопад",
+  pillNY:y=>"З прийдешнім "+y, pillJan:y=>"З Новим "+y+" роком", cdLt:"До Нового року менше доби",
+  cd:(d,w)=>`До Нового року ${d} ${w}`, greet:"З Новим роком!", greetNY:"З прийдешнім Новим роком!" }
+};
+const META = { ru:META_RU, ua:Object.fromEntries(Object.entries(META_UA).map(([k,v])=>[k,{...v,ic:META_RU[k].ic}])) };
+let lang="ru";
+const T = () => I18N[lang];
+
+/* ======== Разбор текста правил ======== */
+function parse(raw){
+  const pts=[]; let cur=null;
+  for(const line0 of raw.split("\n")){
+    const line=line0.trim(); if(!line) continue;
+    const m=line.match(/^§?\s*(\d+(?:\.\d+)+)$/);
+    if(m){ cur={num:m[1],sec:+m[1].split(".")[0],lines:[],pen:""}; pts.push(cur); continue; }
+    if(!cur) continue;
+    if(/^(НАКАЗАНИЕ|ПОКАРАННЯ):/.test(line)) cur.pen=line.replace(/^[^:]+:\s*/,"").trim();
+    else cur.lines.push(line);
+  }
+  for(const p of pts){
+    const first=p.lines[0]||"", rest=p.lines.slice(1).join("\n");
+    if(p.lines.length>1){ p.title=first; p.desc=rest; }
+    else {
+      const dash=first.match(/^(.{2,70}?)\s[—-]\s(.+)$/);
+      const dot=first.match(/^(.{2,90}?[.!])\s+(.+)$/);
+      if(first.length<=70){ p.title=first; p.desc=""; }
+      else if(dash){ p.title=dash[1]; p.desc=dash[2]; }
+      else if(dot){ p.title=dot[1]; p.desc=dot[2]; }
+      else { p.title=first; p.desc=""; }
+    }
+    p.title=p.title.replace(/\.$/,"");
+    p.hay=norm(p.num+" "+p.title+" "+p.desc+" "+p.pen);
+  }
+  return pts;
+}
+const POINTS = { ru:parse(RAW_RU), ua:parse(RAW_UA) };
+const SECS = [...new Set(POINTS.ru.map(p=>p.sec))].sort((a,b)=>a-b);
+
+/* ======== Плашки наказаний ======== */
+function kind(s){
+  const t=norm(s);
+  if(/перманент|чсп|снятие с должности|зняття з посади/.test(t)) return "perm";
+  if(/кпз/.test(t)) return "jail";
+  if(/штраф|€|\$/.test(t)) return "fine";
+  if(/выговор|предупрежд|попередж|догана/.test(t)) return "warn";
+  if(/кик|кік/.test(t)) return "mute";
+  if(/бан|сут|діб|доб|дн|день|дня|дней|дні|днів|час|год/.test(t)) return "ban";
+  return "note";
+}
+const noPen = pen => !pen || /^[—–-]+$/.test(pen);
+const SEP = /\s+(?:либо|или|або)\s+|\s*[\/+→]\s*/;
+function firstKind(pen){ return noPen(pen) ? "" : kind(pen.split(SEP)[0]); }
+function penHTML(pen){
+  if(noPen(pen)) return "";
+  const S="␟";
+  const parts=pen.replace(/\s+(либо|или|або)\s+/g,S+"or"+S).replace(/\s*\/\s*/g,S+"or"+S)
+    .replace(/\s*\+\s*/g,S+"+"+S).replace(/\s*→\s*/g,S+"→"+S).split(S).filter(x=>x.trim());
+  const out=[];
+  for(const x of parts){
+    if(x==="or"||x==="+"||x==="→"){ if(out.length&&out[out.length-1].sep) out.pop(); out.push({sep:x==="or"?T().or:x}); }
+    else out.push({t:x.trim()});
+  }
+  while(out.length&&out[out.length-1].sep) out.pop();
+  return `<p class="pen">${T().pen} ${out.map(o=>o.sep?`<span class="sep">${o.sep}</span>`:`<span class="chip ${kind(o.t)}">${esc(o.t)}</span>`).join(" ")}</p>`;
+}
+
+/* ======== Список разделов ======== */
+let lastFocus=null;
+const SECW={ru:["раздел","раздела","разделов"],ua:["розділ","розділи","розділів"]};
+const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function drawList(){
+  const t=T();
+  $("#list").innerHTML = SECS.map(n=>{
+    const all=POINTS[lang].filter(p=>p.sec===n), meta=META[lang][n];
+    return `<button class="card" type="button" data-s="${n}"><span class="ball">${n}</span>
+      <span class="tx"><span class="ttl">${esc(meta.t)}</span>${meta.d?`<span class="pv">${esc(meta.d)}</span>`:""}
+      <em>${all.length} ${plural(all.length,t.pts)}</em></span><span class="chev">${CHEV}</span></button>`;
+  }).join("");
+  $("#stats").innerHTML=`<span><b>${SECS.length}</b> ${plural(SECS.length,SECW[lang])}</span><span><b>${POINTS[lang].length}</b> ${plural(POINTS[lang].length,t.pts)}</span>`;
+}
+
+/* ======== Раздел ======== */
+const ICO_NO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICO_YES='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function ruleLI(l){
+  const no=/^(запрещ|нельзя|заборон|не допуска|не разреша|не дозвол)/i.test(l), yes=!no&&/(^|\s)(необходимо|обязан|должен|должны|следует|потрібно|необхідно|повинен|повинні|слід)(\s|$)/i.test(l);
+  return `<li class="${no?"no":yes?"yes":""}"><span class="nd" aria-hidden="true">${no?ICO_NO:yes?ICO_YES:"<i></i>"}</span>${esc(l)}</li>`;
+}
+function openSection(n){
+  const meta=META[lang][n]; if(!meta) return; const t=T();
+  $("#shN").textContent=n; $("#shT").textContent=meta.t;
+  $("#shP").innerHTML=`<div class="about"><b>${t.about}</b>${esc(meta.d)}</div>`+
+    POINTS[lang].filter(p=>p.sec===n).map(p=>{const fk=firstKind(p.pen);
+      return `<article class="pt${fk?" k-"+fk:""}" id="p${p.num.replace(/\./g,"-")}">
+      <span class="wm" aria-hidden="true">${p.num}</span><span class="k">${t.point} ${p.num}</span><h3>${esc(p.title)}</h3>
+      ${p.desc?`<ol class="tl">${p.desc.split("\n").map(ruleLI).join("")}</ol>`:""}${penHTML(p.pen)}</article>`;}).join("");
+  lastFocus=document.activeElement;
+  const sh=$("#sheet"); sh.classList.add("on"); sh.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden"; $("#shB").scrollTop=0; $("#shX").focus();
+}
+function closeSection(){
+  const sh=$("#sheet"); sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
+  document.body.style.overflow=""; if(lastFocus) lastFocus.focus();
+}
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".card"); if(b) openSection(+b.dataset.s);});
+$("#shX").addEventListener("click",closeSection);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheet").classList.contains("on")) closeSection();});
+/* ======== Гирлянда дугами ======== */
+function swag(){
+  const svg=$("#swag"), W=Math.max(320,innerWidth), seg=Math.max(120,W/3.2), n=Math.ceil(W/seg), sag=26, y0=6;
+  const cols=["#e0485f","#f2c56b","#7fd8c3","#8fb8ff","#ff9a5c"]; let d=`M0 ${y0}`, b="", k=0;
+  for(let i=0;i<n;i++){
+    const x0=i*seg, x1=x0+seg, cx=x0+seg/2, cy=y0+sag*2; d+=` Q${cx} ${cy} ${x1} ${y0}`;
+    for(const t of [.12,.3,.5,.7,.88]){
+      const u=1-t, px=u*u*x0+2*u*t*cx+t*t*x1, py=u*u*y0+2*u*t*cy+t*t*y0, c=cols[k%cols.length];
+      b+=`<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})"><rect x="-2.2" y="0" width="4.4" height="5" fill="#8a6a2a"/><ellipse class="tw" cx="0" cy="10.5" rx="4.6" ry="6.2" fill="${c}" style="animation-delay:${(k*.37%2.6).toFixed(2)}s;filter:drop-shadow(0 0 4px ${c})"/></g>`; k++;
+    }
+  }
+  svg.setAttribute("viewBox",`0 0 ${W} 64`);
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="#4d6b5c" stroke-width="2"/>`+b;
+}
+swag(); addEventListener("resize",swag);
+
+/* ======== Язык ======== */
+const FLAGS = {
+ ua:'<rect width="30" height="10" fill="#2f6fd0"/><rect y="10" width="30" height="10" fill="#f5cf2e"/>',
+ ru:'<rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="6.5" fill="#2f5fc0"/><rect y="13.5" width="30" height="6.5" fill="#d8344a"/>'
+};
+function applyI18n(){
+  const t=T(), now=new Date(), y=now.getFullYear();
+  document.documentElement.lang = lang==="ua"?"uk":"ru";
+  $("#lead").textContent=t.lead;
+  $("#langTxt").textContent=t.change; $("#langFlag").innerHTML=FLAGS[lang];
+  $("#shX").setAttribute("aria-label",t.close); $("#snowBtn").setAttribute("aria-label",t.snow);
+  $("#pill").textContent=t.bar; $("#greet").textContent=t.greet;
+  if(now.getMonth()===11){
+    $("#pill").textContent=t.pillNY(y+1);
+    $("#greet").textContent=t.greetNY;
+  } else if(now.getMonth()===0 && now.getDate()<=14){ $("#pill").textContent=t.pillJan(y); }
+  drawList();
+}
+function showRules(l){
+  lang=l; applyI18n();
+  $("#langView").hidden=true; $("#rulesView").hidden=false; scrollTo(0,0);
+}
+function showLang(){
+  if($("#sheet").classList.contains("on")) closeSection();
+  $("#rulesView").hidden=true; $("#langView").hidden=false; scrollTo(0,0);
+}
+document.querySelectorAll(".lc").forEach(b=>b.addEventListener("click",()=>showRules(b.dataset.l)));
+$("#langBtn").addEventListener("click",showLang);
+applyI18n();
+
+/* ======== Снегопад ======== */
+const snow=(function(){
+  const c=$("#snow"), x=c.getContext("2d"); let W,H,flakes=[],on=true,run=false,r=1;
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const mk=(tmp)=>({x:Math.random()*W,y:tmp?-Math.random()*H*.4:Math.random()*H,r:(Math.random()*2.2+.8)*r,v:(Math.random()*.6+.3)*r*(tmp?2.2:1),
+    p:Math.random()*6.28,a:Math.random()*.5+.4,gold:Math.random()<.09,tmp});
+  function size(){ r=devicePixelRatio||1; W=c.width=innerWidth*r; H=c.height=innerHeight*r; c.style.width=innerWidth+"px"; c.style.height=innerHeight+"px"; }
+  function make(){ flakes=Array.from({length:Math.round(innerWidth/10)},()=>mk(false)); }
+  function frame(){
+    x.clearRect(0,0,W,H); let tmp=0;
+    for(let i=flakes.length-1;i>=0;i--){
+      const f=flakes[i]; if(!on&&!f.tmp) continue;
+      x.globalAlpha=f.a; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fillStyle=f.gold?"#ffd98a":"#f2faff"; x.fill();
+      if(!calm){ f.y+=f.v; f.p+=.01; f.x+=Math.sin(f.p)*.4;
+        if(f.y>H+5){ if(f.tmp){flakes.splice(i,1);continue;} f.y=-5; f.x=Math.random()*W; } }
+      if(f.tmp) tmp++;
+    }
+    if(!calm && !document.hidden && (on||tmp>0)) requestAnimationFrame(frame); else run=false;
+  }
+  function start(){ if(!run){ run=true; requestAnimationFrame(frame); } }
+  size(); make(); start();
+  addEventListener("resize",()=>{size();make();start();});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden) start();});
+  return {
+    toggle(){ on=!on; start(); return on; },
+    burst(){ if(calm) return; for(let i=0;i<110;i++) flakes.push(mk(true)); start(); }
+  };
+})();
+$("#snowBtn").addEventListener("click",e=>{ e.currentTarget.setAttribute("aria-pressed",String(snow.toggle())); });
+</script>
+</body>
+</html>
